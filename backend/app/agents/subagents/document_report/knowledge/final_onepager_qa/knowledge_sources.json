@@ -1,0 +1,48 @@
+{
+  "pack_id": "document_report_final_onepager_qa_v1",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "final_report_completeness_standard",
+      "domain": "document_report",
+      "subagent": "document_report_final_onepager_qa",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "title": "최종 리포트 완성도 기준",
+      "summary": "최종 리포트는 상담 요약, 주요 발견, 판단 근거, 미해결 리스크, 우선순위 액션, 후속 검토 항목을 한 흐름으로 묶어야 한다.",
+      "tags": ["최종리포트", "상담요약", "실행계획", "리스크"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "onepager_decision_brief_standard",
+      "domain": "document_report",
+      "subagent": "document_report_final_onepager_qa",
+      "source_type": "internal_template_rule",
+      "authority_level": "internal",
+      "title": "원페이지 의사결정 브리프 기준",
+      "summary": "원페이지는 핵심 결론, 해야 할 일, 보류할 일, 확인할 숫자/출처, 담당자, 다음 결정일이 한 화면에 보여야 한다.",
+      "tags": ["원페이지", "요약", "의사결정", "액션"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "final_qa_risk_guardrail",
+      "domain": "document_report",
+      "subagent": "document_report_final_onepager_qa",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "title": "최종 Q&A·리스크 가드레일",
+      "summary": "고위험 도메인, 숫자 주장, 법무·세무·노무·인허가 판단은 Q&A와 전문가 검토 항목에 분리해 표시해야 한다.",
+      "tags": ["Q&A", "전문가검토", "숫자검증", "고위험"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": true
+    }
+  ]
+}

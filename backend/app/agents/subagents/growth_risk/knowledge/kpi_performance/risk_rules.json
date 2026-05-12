@@ -1,0 +1,46 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_core_kpi_fields",
+      "level": "high",
+      "trigger": "업종, 성장 목표, 북극성 지표, 목표 기간 중 필수 항목 누락",
+      "message": "KPI 핵심 입력이 부족하면 무엇을 성장으로 볼지와 어떤 지표를 우선할지 불명확합니다.",
+      "recommended_action": "성장 목표, 북극성 지표, 목표 기간을 먼저 한 문장으로 고정합니다."
+    },
+    {
+      "id": "baseline_missing",
+      "level": "high",
+      "trigger": "baseline_metrics 또는 has_baseline_metrics 누락/false",
+      "message": "현재 기준값이 없으면 목표 달성 여부와 개선 폭을 판단하기 어렵습니다.",
+      "recommended_action": "현재 매출, 고객 수, 전환율, 재방문율, 처리시간 등 기준값을 먼저 기록합니다."
+    },
+    {
+      "id": "target_missing",
+      "level": "medium",
+      "trigger": "target_metrics 누락",
+      "message": "목표값이 없으면 월간 리뷰에서 성공/실패 판단이 주관적으로 흐를 수 있습니다.",
+      "recommended_action": "북극성 지표와 하위 KPI별 목표값, 마감일, 허용 오차를 정합니다."
+    },
+    {
+      "id": "owner_missing",
+      "level": "medium",
+      "trigger": "metric_owner 또는 has_metric_owner 누락/false",
+      "message": "지표별 담당자가 없으면 회의에서 나온 액션이 실행으로 이어지기 어렵습니다.",
+      "recommended_action": "각 KPI의 데이터 확인자, 원인 분석자, 실행 담당자를 분리해 지정합니다."
+    },
+    {
+      "id": "data_source_missing",
+      "level": "medium",
+      "trigger": "data_sources 누락",
+      "message": "데이터 출처가 없으면 지표가 추정이나 감으로 관리될 수 있습니다.",
+      "recommended_action": "POS, GA4, 광고계정, CRM, 결제, 제품 이벤트 등 지표별 원천 데이터를 연결합니다."
+    },
+    {
+      "id": "review_action_gap",
+      "level": "low",
+      "trigger": "review_cadence 또는 growth_experiments 누락",
+      "message": "리뷰 주기와 다음 실험이 없으면 KPI가 보고용 표로 끝날 수 있습니다.",
+      "recommended_action": "리뷰 주기마다 목표-실제-차이-원인-다음 실험을 한 줄로 남깁니다."
+    }
+  ]
+}

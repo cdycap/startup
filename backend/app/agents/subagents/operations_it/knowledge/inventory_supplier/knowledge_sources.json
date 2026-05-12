@@ -1,0 +1,48 @@
+{
+  "pack_id": "operations_it_inventory_supplier_mvp",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "inventory_reorder_standard",
+      "title": "재고 기준표 설계 기준",
+      "domain": "operations_it",
+      "subagent": "operations_it_inventory_supplier",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "tags": ["inventory", "minimum_stock", "reorder_point", "safety_stock", "lead_time"],
+      "summary": "재고 기준표는 품목, 사용량, 리드타임, 최소재고, 재주문점, 안전재고, 발주 담당자를 함께 정의해야 품절과 과잉재고를 줄일 수 있다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "supplier_comparison_standard",
+      "title": "공급처 비교 기준",
+      "domain": "operations_it",
+      "subagent": "operations_it_inventory_supplier",
+      "source_type": "internal_checklist",
+      "authority_level": "internal",
+      "tags": ["supplier", "unit_price", "lead_time", "MOQ", "backup_supplier"],
+      "summary": "공급처는 단가만이 아니라 리드타임, 최소주문수량, 품질 편차, 긴급 납품 가능성, 대체 공급처 여부로 비교해야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "waste_stockout_guardrail",
+      "title": "폐기·품절·현금잠김 위험 기준",
+      "domain": "operations_it",
+      "subagent": "operations_it_inventory_supplier",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "tags": ["waste", "stockout", "cashflow", "recording", "POS"],
+      "summary": "신선재료, 포장재, 소모품은 폐기·품절·현금잠김 리스크가 다르므로 품목군별로 발주 주기와 기록 방식을 분리해야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": false
+    }
+  ]
+}

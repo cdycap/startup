@@ -1,0 +1,88 @@
+{
+  "checklists": [
+    {
+      "id": "brand_identity_core_inputs",
+      "title": "브랜드 정체성 핵심 입력",
+      "items": [
+        {
+          "key": "business_type",
+          "label": "업종/창업아이템",
+          "required": true,
+          "reason": "브랜드명과 메시지가 업종 경험과 어긋나지 않게 한다."
+        },
+        {
+          "key": "target_customer",
+          "label": "타깃 고객",
+          "required": true,
+          "reason": "누구에게 말하는 브랜드인지 정해야 톤과 문구가 흔들리지 않는다."
+        },
+        {
+          "key": "problem",
+          "label": "고객 문제",
+          "required": true,
+          "reason": "브랜드 메시지가 해결하는 불편과 연결되어야 한다."
+        },
+        {
+          "key": "offer",
+          "label": "핵심 제안",
+          "required": true,
+          "reason": "한 문장 소개와 슬로건의 중심 약속이 된다."
+        },
+        {
+          "key": "differentiation",
+          "label": "차별점",
+          "required": true,
+          "reason": "경쟁 브랜드와 구분되는 선택 이유를 만든다."
+        }
+      ]
+    },
+    {
+      "id": "brand_identity_validation_inputs",
+      "title": "브랜드 검증 입력",
+      "items": [
+        {
+          "key": "brand_name",
+          "label": "브랜드명 또는 후보",
+          "required": false,
+          "reason": "확정 후보가 있으면 상표/IP 검토와 검색성 평가를 구체화할 수 있다."
+        },
+        {
+          "key": "tone",
+          "label": "원하는 톤앤매너",
+          "required": false,
+          "reason": "같은 제안도 친근함, 전문성, 프리미엄 등 다른 인상으로 전달된다."
+        },
+        {
+          "key": "brand_values",
+          "label": "브랜드 가치",
+          "required": false,
+          "reason": "문구와 디자인 판단의 기준이 된다."
+        },
+        {
+          "key": "competitors",
+          "label": "비교 경쟁자",
+          "required": false,
+          "reason": "혼동 가능성과 차별 문구를 점검한다."
+        },
+        {
+          "key": "proof_assets",
+          "label": "신뢰 증거",
+          "required": false,
+          "reason": "메시지가 과장 주장으로 흐르지 않게 한다."
+        },
+        {
+          "key": "naming_constraints",
+          "label": "네이밍 제약",
+          "required": false,
+          "reason": "간판, 검색, 도메인, SNS 계정명에서 사용할 수 있는 형태로 좁힌다."
+        },
+        {
+          "key": "ip_check_needed",
+          "label": "상표/IP 검토 필요 여부",
+          "required": false,
+          "reason": "확정 전 법무 handoff를 놓치지 않게 한다."
+        }
+      ]
+    }
+  ]
+}

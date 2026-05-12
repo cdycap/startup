@@ -1,0 +1,21 @@
+{
+  "request_id": "req_sample_market_validation_001",
+  "project_id": "project_001",
+  "business_type": "cafe",
+  "stage": "idea",
+  "region": "서울 마포구",
+  "budget": 50000000,
+  "active_playbooks": ["cafe"],
+  "manager_id": "market_validation",
+  "agent_id": "market_validation_problem_discovery",
+  "inputs": {
+    "target_customer": "홍대 근처 직장인과 학생",
+    "problem": "빠르게 살 수 있는 품질 좋은 테이크아웃 커피 선택지가 부족함",
+    "use_llm": false
+  },
+  "constraints": {
+    "must_cite_sources": false,
+    "needs_expert_review": false,
+    "language": "ko"
+  }
+}

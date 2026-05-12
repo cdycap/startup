@@ -1,0 +1,82 @@
+{
+  "checklists": [
+    {
+      "id": "final_report_core_inputs",
+      "title": "최종 리포트 핵심 입력",
+      "items": [
+        {
+          "key": "session_summary",
+          "label": "상담 요약",
+          "required": true,
+          "reason": "최종 리포트의 전체 맥락과 결론을 만든다."
+        },
+        {
+          "key": "key_findings",
+          "label": "주요 발견",
+          "required": true,
+          "reason": "상담에서 확인한 사실과 판단 근거를 정리한다."
+        },
+        {
+          "key": "next_actions",
+          "label": "다음 액션",
+          "required": true,
+          "reason": "리포트를 실행계획으로 연결한다."
+        },
+        {
+          "key": "unresolved_risks",
+          "label": "미해결 리스크",
+          "required": false,
+          "reason": "실행 전 보류·검토할 항목을 분리한다."
+        },
+        {
+          "key": "high_risk_domains",
+          "label": "고위험 도메인",
+          "required": false,
+          "reason": "전문가 검토가 필요한 영역을 명확히 한다."
+        }
+      ]
+    },
+    {
+      "id": "final_report_quality_inputs",
+      "title": "최종 산출물 품질 입력",
+      "items": [
+        {
+          "key": "target_audience",
+          "label": "문서 독자",
+          "required": false,
+          "reason": "창업자 본인, 팀원, 심사자, 전문가 등 독자에 따라 문서 톤과 깊이가 달라진다."
+        },
+        {
+          "key": "output_format",
+          "label": "출력 형식",
+          "required": false,
+          "reason": "최종 리포트, 원페이지, Q&A, 회의록 중 우선 산출물을 정한다."
+        },
+        {
+          "key": "source_list",
+          "label": "참조 출처 목록",
+          "required": false,
+          "reason": "공개·제출 전 출처 최신성 검토가 필요하다."
+        },
+        {
+          "key": "numeric_claims",
+          "label": "숫자 주장",
+          "required": false,
+          "reason": "시장규모, 매출, 비용, 예산 등 숫자 검산 대상이다."
+        },
+        {
+          "key": "owner_map",
+          "label": "액션 담당자",
+          "required": false,
+          "reason": "다음 액션이 실제 실행으로 이어지게 한다."
+        },
+        {
+          "key": "decision_deadline",
+          "label": "다음 결정일",
+          "required": false,
+          "reason": "리포트 이후 의사결정 일정을 고정한다."
+        }
+      ]
+    }
+  ]
+}

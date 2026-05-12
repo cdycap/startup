@@ -1,0 +1,57 @@
+from app.agents.subagent_routing_profiles.types import SubagentRoutingProfile
+
+
+PROFILE_OVERRIDES: dict[str, SubagentRoutingProfile] = {
+    "people_labor_org_jd": {
+        "routing_order": 10,
+        "description": "초기 조직 구조, 대표와 직원의 역할 분리, 필요 인원, JD 초안을 설계합니다.",
+        "objective": "초기 조직도, 역할 분리, 필요 인력, JD 초안을 구조화",
+        "reason": "채용 전에 어떤 역할이 필요한지와 대표가 맡을 일을 먼저 정해야 합니다.",
+        "keywords": [
+            "조직",
+            "역할",
+            "JD",
+            "직무",
+            "인력계획",
+            "사람",
+            "몇 명",
+            "필요 인원",
+        ],
+        "business_types": ["cafe", "restaurant", "academy", "beauty", "fitness"],
+        "operation_types": ["offline_store", "takeout", "hybrid"],
+        "goals": ["hiring", "setup"],
+        "constraints": ["hiring"],
+    },
+    "people_labor_recruiting_sourcing": {
+        "routing_order": 20,
+        "description": "채용 포지션, 채용 채널, 공고 메시지, 면접 질문, 후보자 평가 기준을 설계합니다.",
+        "objective": "채용전략, 소싱 채널, 공고 메시지, 면접·평가 기준 설계",
+        "reason": "필요 역할이 정해진 뒤 실제로 어디서 어떤 기준으로 뽑을지 정해야 합니다.",
+        "keywords": ["채용", "구인", "소싱", "면접", "인재", "알바", "사람"],
+        "business_types": ["cafe", "restaurant", "academy", "beauty", "fitness"],
+        "operation_types": ["offline_store", "takeout", "hybrid"],
+        "goals": ["hiring"],
+        "constraints": ["hiring"],
+    },
+    "people_labor_contract_insurance": {
+        "routing_order": 30,
+        "description": "근로계약, 시급·월급, 근무시간, 휴게시간, 주휴수당, 4대보험 점검 항목을 정리합니다.",
+        "objective": "근로계약 조건, 임금·근무시간, 4대보험 사전 점검",
+        "reason": "직원이나 알바를 쓰면 계약 조건과 보험·임금 리스크를 먼저 확인해야 합니다.",
+        "keywords": ["근로계약", "4대보험", "급여", "노무", "알바"],
+        "business_types": ["cafe", "restaurant", "academy", "beauty", "fitness"],
+        "operation_types": ["offline_store", "takeout", "hybrid"],
+        "constraints": ["hiring"],
+        "risk_level": "high",
+        "base_required": True,
+    },
+    "people_labor_hr_compliance_classification": {
+        "routing_order": 40,
+        "description": "프리랜서, 외주, 알바, 직원의 근로자성 신호와 노무 컴플라이언스 리스크를 분류합니다.",
+        "objective": "근로자성, 프리랜서·외주 구분, 노무 리스크 분류",
+        "reason": "계약 명칭보다 실제 지휘감독과 근무 방식에 따라 근로자성 리스크가 달라집니다.",
+        "keywords": ["근로자성", "프리랜서", "노무", "분류", "컴플라이언스"],
+        "constraints": ["hiring", "expert_review"],
+        "risk_level": "high",
+    },
+}

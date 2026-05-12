@@ -1,0 +1,69 @@
+{
+  // 매니저가 자기 도메인의 서브에이전트 계획과 실행 결과를 오케스트레이터에게 보고하는 형식입니다.
+  "manager_id": "market_validation",
+  "manager_name": "사업아이템·시장검증 매니저",
+
+  // 이 매니저가 선택된 이유입니다.
+  "reason": "고객 문제, 수요, 검증 가설을 먼저 확인해야 합니다.",
+
+  // 매니저 구현 상태입니다.
+  "implementation_status": "implemented",
+
+  // 매니저가 선택한 서브에이전트 계획입니다.
+  "selected_subagents": [
+    {
+      "manager_id": "market_validation",
+      "agent_id": "market_validation_problem_discovery",
+      "objective": "고객 문제와 창업 아이템의 검증 가설을 먼저 구조화",
+      "reason": "검증 질문에서는 해결책보다 고객 문제 확인이 선행되어야 합니다.",
+      "selection_status": "auto_selected",
+      "routing_score": 0.7,
+      "implementation_status": "implemented"
+    }
+  ],
+
+  // 서브에이전트별 실행 결과입니다.
+  "results": [
+    {
+      "agent_id": "market_validation_problem_discovery",
+      "execution_status": "completed",
+      "result": {
+        "summary": "카페 창업 아이템의 고객 문제를 검증 가능한 가설로 정리했습니다.",
+        "findings": [],
+        "risks": [],
+        "next_actions": [],
+        "evidence": [],
+        "confidence": {
+          "score": 0.72,
+          "reason": "초기 입력과 플레이북 기반의 정성 가설입니다."
+        },
+        "handoff": {},
+
+        // (선택) 서브에이전트가 만든 도메인별 구조화 산출물. 모르는 키는 무시합니다.
+        "artifacts": {}
+      }
+    }
+  ],
+
+  // 도메인 매니저 관점의 종합 요약입니다.
+  "manager_summary": "시장검증 관점에서는 고객 문제 가설과 인터뷰 검증이 우선입니다.",
+
+  // 다음에 이어서 실행하면 좋은 도메인 매니저 제안입니다.
+  "handoff_recommendations": [
+    {
+      "suggested_next_manager": "trade_area_location",
+      "reason": "마포구 테이크아웃 카페는 상권과 유동인구 확인이 필요합니다."
+    }
+  ],
+
+  // (선택) 매니저 aggregate 레벨의 산출물.
+  // 매니저는 일반적으로 서브에이전트 artifact를 subagent_artifacts에 보존합니다.
+  // 매니저 자체 종합 payload(예: 매니저 단위 표/차트)도 이 dict에 추가할 수 있습니다.
+  "artifacts": {
+    "subagent_artifacts": {
+      "market_validation_problem_discovery": {
+        // 위 results[].result.artifacts와 동일 구조. 매니저가 그대로 보존합니다.
+      }
+    }
+  }
+}

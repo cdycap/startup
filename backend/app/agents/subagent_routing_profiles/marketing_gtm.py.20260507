@@ -1,0 +1,32 @@
+from app.agents.subagent_routing_profiles.types import SubagentRoutingProfile
+
+
+PROFILE_OVERRIDES: dict[str, SubagentRoutingProfile] = {
+    "marketing_gtm_strategy": {
+        "routing_order": 10,
+        "keywords": ["GTM", "출시", "마케팅전략", "고객확보", "채널"],
+        "goals": ["marketing_check", "launch", "growth"],
+        "base_required": True,
+    },
+    "marketing_gtm_brand_identity": {
+        "routing_order": 20,
+        "keywords": ["브랜드", "네이밍", "아이덴티티", "로고", "컨셉"],
+        "goals": ["marketing_check", "launch"],
+    },
+    "marketing_gtm_performance_marketing": {
+        "routing_order": 30,
+        "keywords": ["광고", "퍼포먼스", "ROAS", "전환", "캠페인"],
+        "goals": ["marketing_check", "growth"],
+    },
+    "marketing_gtm_content_seo": {
+        "routing_order": 40,
+        "keywords": ["콘텐츠", "SEO", "검색", "블로그", "SNS"],
+        "operation_types": ["online", "hybrid"],
+        "goals": ["marketing_check", "growth"],
+    },
+    "marketing_gtm_growth_crm": {
+        "routing_order": 50,
+        "keywords": ["CRM", "재방문", "리텐션", "쿠폰", "회원"],
+        "goals": ["growth", "marketing_check"],
+    },
+}

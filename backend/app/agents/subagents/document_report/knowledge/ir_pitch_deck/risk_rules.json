@@ -1,0 +1,39 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_core_ir_fields",
+      "level": "high",
+      "trigger": "business_name/problem/solution/target_customer 중 핵심 입력 누락",
+      "message": "IR Deck의 핵심 스토리가 부족해 투자자에게 무엇을 왜 하는 사업인지 명확히 전달하기 어렵습니다.",
+      "recommended_action": "회사명, 타깃 고객, 고객 문제, 해결방안을 한 문장 피치로 먼저 정리합니다."
+    },
+    {
+      "id": "traction_missing",
+      "level": "high",
+      "trigger": "traction 입력 누락",
+      "message": "Traction 또는 검증 성과가 없으면 투자자 설득력이 약하고 예상 Q&A에서 방어가 어렵습니다.",
+      "recommended_action": "매출, 고객 수, 파일럿, 재방문율, 유지율, 대기자, 파트너십 중 확인 가능한 지표를 정리합니다."
+    },
+    {
+      "id": "ask_without_use_plan",
+      "level": "high",
+      "trigger": "investment_ask는 있으나 use_of_funds 또는 milestones 누락",
+      "message": "투자 요청 금액과 사용 계획·마일스톤이 연결되지 않으면 라운드 목적이 불명확해집니다.",
+      "recommended_action": "투자금 사용처를 제품, 마케팅, 인력, 운영비 등으로 나누고 각 항목이 달성할 마일스톤을 연결합니다."
+    },
+    {
+      "id": "numeric_claims_need_evidence",
+      "level": "medium",
+      "trigger": "시장 규모/성장률/매출 전망/투자 요청 등 숫자 주장 존재",
+      "message": "IR의 숫자 주장은 출처, 산식, 가정이 없으면 신뢰도가 떨어질 수 있습니다.",
+      "recommended_action": "시장 규모, 매출 전망, CAC/LTV, 투자금 사용 계획은 출처와 계산식을 별도 메모로 남깁니다."
+    },
+    {
+      "id": "competition_or_gtm_missing",
+      "level": "medium",
+      "trigger": "competition 또는 gtm_strategy 누락",
+      "message": "경쟁 대안과 고객획득 전략이 부족하면 시장 진입 가능성 설명이 약해집니다.",
+      "recommended_action": "현재 고객이 쓰는 대안, 우리 차별점, 초기 획득 채널, 반복 가능한 세일즈 방식을 보강합니다."
+    }
+  ]
+}

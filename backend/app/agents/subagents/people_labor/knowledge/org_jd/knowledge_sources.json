@@ -1,0 +1,48 @@
+{
+  "pack_id": "people_labor_org_jd_mvp",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "org_design_workstream_framework",
+      "title": "초기 조직설계 업무 덩어리 기준",
+      "domain": "people_labor",
+      "subagent": "people_labor_org_jd",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "tags": ["organization", "workstream", "role", "delegation"],
+      "summary": "초기 조직설계는 역할명보다 먼저 반복 업무, 병목 업무, 대표가 직접 해야 할 일, 위임 가능한 일을 나누는 것에서 시작한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "jd_quality_standard",
+      "title": "JD 품질 기준",
+      "domain": "people_labor",
+      "subagent": "people_labor_org_jd",
+      "source_type": "internal_checklist",
+      "authority_level": "internal",
+      "tags": ["JD", "role", "responsibility", "skills", "performance"],
+      "summary": "JD는 역할 목적, 주요 업무, 필수 역량, 근무 조건, 성과 기준, 의사결정 권한을 포함해야 채용 후 기대치 충돌을 줄일 수 있다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "founder_dependency_guardrail",
+      "title": "대표 의존도·역할 충돌 위험 기준",
+      "domain": "people_labor",
+      "subagent": "people_labor_org_jd",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "tags": ["founder_dependency", "role_conflict", "handoff", "hiring"],
+      "summary": "대표가 모든 핵심 업무를 계속 붙잡거나 역할별 권한이 불명확하면 채용 후에도 병목과 책임 충돌이 생긴다. 위임 기준과 성과 기준을 JD에 반영해야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": false
+    }
+  ]
+}

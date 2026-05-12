@@ -1,0 +1,77 @@
+from app.schemas.agent_contract import (
+    AgentConfidence,
+    AgentFinding,
+    AgentHandoff,
+    AgentNextAction,
+    AgentRisk,
+    AgentRunRequest,
+    AgentRunResponse,
+)
+
+
+def run(request: AgentRunRequest) -> AgentRunResponse:
+    founder_role = request.inputs.get("founder_role", "대표 역할 미정")
+    planned_roles = request.inputs.get("planned_roles") or request.inputs.get("roles")
+    role_text = _join_values(planned_roles, "필요 역할 미정")
+    business_type = request.business_type or request.inputs.get(
+        "business_type", "미정 업종"
+    )
+
+    return AgentRunResponse(
+        request_id=request.request_id,
+        agent="조직설계·JD 에이전트",
+        status="completed",
+        summary=f"{business_type} 창업 단계에서 필요한 초기 역할과 JD 초안을 정리했습니다.",
+        findings=[
+            AgentFinding(
+                title="초기 역할 분리",
+                detail=f"대표 역할은 '{founder_role}'로 두고, 우선 검토할 채용 또는 협업 역할은 {role_text}입니다.",
+                impact="high",
+            ),
+            AgentFinding(
+                title="JD 초안 방향",
+                detail="각 역할은 목표, 반복 업무, 필수 역량, 근무 조건, 성과 기준을 분리해 작성해야 합니다.",
+                impact="medium",
+            ),
+        ],
+        risks=[
+            AgentRisk(
+                type="people",
+                level="medium",
+                description="초기 역할이 넓게 정의되면 채용 후 업무 공백이나 책임 충돌이 생길 수 있습니다.",
+                recommended_action="대표가 직접 맡을 일과 채용으로 위임할 일을 먼저 나눕니다.",
+            )
+        ],
+        next_actions=[
+            AgentNextAction(
+                title="역할별 핵심 업무 5개 작성",
+                owner="user",
+                due_hint="다음 응답",
+                priority="P1",
+            ),
+            AgentNextAction(
+                title="채용전략·소싱 에이전트로 채널 검토",
+                owner="agent",
+                due_hint="JD 초안 작성 후",
+                priority="P2",
+            ),
+        ],
+        evidence=[],
+        confidence=AgentConfidence(
+            score=0.72,
+            reason="입력된 역할 정보와 초기 조직 설계 기준을 바탕으로 한 정성 판단입니다.",
+        ),
+        handoff=AgentHandoff(
+            suggested_next_manager="people_labor",
+            suggested_next_agent="people_labor_recruiting_sourcing",
+            reason="역할 정의 후 채용 채널과 평가 기준을 이어서 설계할 수 있습니다.",
+        ),
+    )
+
+
+def _join_values(value: object, default: str) -> str:
+    if isinstance(value, list) and value:
+        return ", ".join(str(item) for item in value)
+    if value:
+        return str(value)
+    return default

@@ -1,0 +1,48 @@
+{
+  "pack_id": "growth_risk_data_dashboard_v1",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "data_source_mapping_standard",
+      "domain": "growth_risk",
+      "subagent": "growth_risk_data_dashboard",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "title": "데이터 소스 매핑 기준",
+      "summary": "대시보드는 지표명, 원천 데이터, 수집 도구, 갱신 주기, 담당자, 의사결정 액션을 함께 정의해야 운영된다.",
+      "tags": ["데이터소스", "대시보드", "지표", "담당자"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "event_tracking_funnel_standard",
+      "domain": "growth_risk",
+      "subagent": "growth_risk_data_dashboard",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "title": "퍼널 이벤트 추적 기준",
+      "summary": "성장 대시보드는 유입, 첫 전환, 반복 행동, 매출, 이탈, CS/품질 이벤트를 같은 흐름으로 추적해야 병목을 볼 수 있다.",
+      "tags": ["퍼널", "이벤트", "전환", "이탈"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "dashboard_operating_rhythm",
+      "domain": "growth_risk",
+      "subagent": "growth_risk_data_dashboard",
+      "source_type": "internal_operating_rule",
+      "authority_level": "internal",
+      "title": "대시보드 운영 리듬 기준",
+      "summary": "대시보드는 조회 화면이 아니라 주간/월간 리뷰, 이상신호 알림, 담당자 액션, 실험 회고로 이어져야 한다.",
+      "tags": ["리뷰주기", "알림", "운영리듬", "실험회고"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    }
+  ]
+}

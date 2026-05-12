@@ -1,0 +1,60 @@
+{
+  // 오케스트레이터가 12개 도메인 매니저 중 필요한 매니저를 고른 결과입니다.
+  // 최종 선택은 LLM 단독이 아니라 규칙 점수, 라우팅 프로파일 점수, LLM 점수, 위험 보정의 합산으로 결정합니다.
+  "selected_manager_ids": [
+    "common_ops",
+    "market_validation",
+    "trade_area_location",
+    "legal_compliance",
+    "finance_tax",
+    "operations_it",
+    "quality_evidence"
+  ],
+
+  // 자동 선택까지는 아니지만 사용자 확인 또는 추가 선택 후보로 보여줄 매니저입니다.
+  "candidate_manager_ids": ["marketing_gtm"],
+
+  // 이번 요청에서는 제외한 매니저입니다.
+  "excluded_manager_ids": ["growth_risk"],
+
+  // 매니저별 점수와 선택 근거입니다.
+  "manager_scores": [
+    {
+      // 공식 도메인 매니저 ID입니다.
+      "manager_id": "market_validation",
+
+      // 사용자에게 보여줄 매니저 이름입니다.
+      "manager_name": "사업아이템·시장검증 매니저",
+
+      // auto_selected, candidate, excluded 중 하나입니다.
+      "status": "auto_selected",
+
+      // 최종 합산 점수입니다. 0.75 이상이면 자동 선택입니다.
+      "score": 0.84,
+
+      // 점수 구성 요소입니다.
+      "score_parts": {
+        "rule": 1.0,
+        "profile": 0.85,
+        "llm": 0.95,
+        "risk": 0.0
+      },
+
+      // 어떤 신호가 선택에 영향을 줬는지 남깁니다.
+      "matched_signals": [
+        "rule:selected",
+        "business_type:cafe",
+        "goal:validation"
+      ],
+
+      // 매니저 도메인의 위험도입니다.
+      "risk_level": "medium",
+
+      // 기본 처리 우선순위입니다.
+      "default_priority": "P1"
+    }
+  ],
+
+  // llm, llm_fallback, rules, required_input 중 하나입니다.
+  "manager_selection_source": "llm"
+}

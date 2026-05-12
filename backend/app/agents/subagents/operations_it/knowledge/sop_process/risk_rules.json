@@ -1,0 +1,39 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_core_sop_fields",
+      "level": "high",
+      "trigger": "운영 방식, 오픈·마감, 품질, 예외, 책임자 중 필수 항목 누락",
+      "message": "SOP 핵심 항목이 비어 있으면 업무 누락, 담당자 혼선, 품질 편차가 반복될 수 있습니다.",
+      "recommended_action": "오픈·마감·품질·예외·담당자 항목을 먼저 한 장 체크리스트로 확정합니다."
+    },
+    {
+      "id": "owner_not_assigned",
+      "level": "high",
+      "trigger": "운영 책임자 또는 역할별 담당자 미정",
+      "message": "SOP 항목별 최종 확인자가 없으면 문제 발생 시 승인과 책임 소재가 불명확해집니다.",
+      "recommended_action": "운영 책임자, 오픈 담당, 마감 담당, 품질 확인 담당, 예외 승인 담당을 분리해 지정합니다."
+    },
+    {
+      "id": "exception_flow_missing",
+      "level": "medium",
+      "trigger": "예외 상황 또는 예외 처리 흐름 누락",
+      "message": "품절, 지연, 환불, 고객 불만 같은 예외 기준이 없으면 현장 대응이 사람마다 달라질 수 있습니다.",
+      "recommended_action": "예외별 즉시 처리, 승인자, 고객 안내 문구, 사후 기록 위치를 정합니다."
+    },
+    {
+      "id": "quality_record_gap",
+      "level": "medium",
+      "trigger": "품질 체크 기준은 있으나 기록 위치/도구 누락",
+      "message": "품질 기준만 있고 기록 위치가 없으면 재발 원인과 담당자별 편차를 추적하기 어렵습니다.",
+      "recommended_action": "체크 시점, 통과 기준, 담당자, 기록 위치를 품질 항목마다 붙입니다."
+    },
+    {
+      "id": "handoff_gap",
+      "level": "low",
+      "trigger": "재고·POS·CS 연결 대상 누락",
+      "message": "SOP가 발주·재고·POS·CS 흐름과 연결되지 않으면 운영 데이터가 분절될 수 있습니다.",
+      "recommended_action": "마감 기록, 품절, 환불, 고객 불만을 어느 도구와 다음 담당자에게 넘길지 정합니다."
+    }
+  ]
+}

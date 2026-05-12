@@ -1,0 +1,24 @@
+{
+  "checklists": [
+    {
+      "id": "gtm_strategy_core_inputs",
+      "title": "GTM Strategy 핵심 입력",
+      "items": [
+        {"key": "business_type", "label": "업종/창업아이템", "required": true},
+        {"key": "stage", "label": "창업/출시 단계", "required": true},
+        {"key": "target_customer", "label": "초기 타깃 고객", "required": true},
+        {"key": "problem", "label": "고객 문제", "required": true},
+        {"key": "offer", "label": "핵심 제안", "required": true},
+        {"key": "channel", "label": "우선 채널", "required": true},
+        {"key": "launch_goal", "label": "출시 목표", "required": true},
+        {"key": "traction_goal", "label": "초기 검증 목표", "required": true},
+        {"key": "sales_model", "label": "판매 방식", "required": false},
+        {"key": "budget", "label": "초기 마케팅 예산", "required": false},
+        {"key": "conversion_action", "label": "첫 전환 행동", "required": false},
+        {"key": "success_metric", "label": "성공 기준/측정 지표", "required": false},
+        {"key": "launch_window", "label": "실험 기간", "required": false},
+        {"key": "handoff_focus", "label": "후속 작업 방향", "required": false}
+      ]
+    }
+  ]
+}

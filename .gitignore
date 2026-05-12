@@ -1,0 +1,46 @@
+.env
+.env.local
+.env.development
+.env.production
+.venv/
+.venv.*/
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+node_modules/
+dist/
+build/
+storage/uploads/*
+storage/documents/*
+storage/reports/*
+!storage/uploads/.gitkeep
+!storage/documents/.gitkeep
+!storage/reports/.gitkeep
+
+# local/env
+.env
+.env.*
+!.env.example
+.bash_history
+.xauth*
+.ssh/
+.cache/
+.vscode-server/
+.venv/
+.venv*/
+
+# python cache
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+
+# node
+frontend/node_modules/
+frontend/node_modules.bak-*/
+.npm-cache/
+
+# local storage/cache
+storage/

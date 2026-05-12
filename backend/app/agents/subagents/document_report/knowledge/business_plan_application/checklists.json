@@ -1,0 +1,26 @@
+{
+  "checklists": [
+    {
+      "id": "business_plan_core_fields",
+      "title": "사업계획서 핵심 입력 체크리스트",
+      "items": [
+        {"key": "business_name", "label": "사업명", "required": true, "risk_if_missing": "문서 제목과 신청 사업 정체성이 흐려진다."},
+        {"key": "problem", "label": "고객 문제", "required": true, "risk_if_missing": "사업 필요성과 지원 필요성을 설득하기 어렵다."},
+        {"key": "solution", "label": "해결방안", "required": true, "risk_if_missing": "제품·서비스의 실행 가능성과 차별성이 드러나지 않는다."},
+        {"key": "target_customer", "label": "대상 고객", "required": true, "risk_if_missing": "시장성과 마케팅 전략이 추상적으로 보인다."},
+        {"key": "revenue_model", "label": "수익모델", "required": true, "risk_if_missing": "지속가능성과 매출 계획을 설명하기 어렵다."}
+      ]
+    },
+    {
+      "id": "application_evidence_fields",
+      "title": "제출 전 근거 보강 체크리스트",
+      "items": [
+        {"key": "market_evidence", "label": "시장 근거", "required": false, "risk_if_missing": "시장 규모와 고객 수요 주장이 약해진다."},
+        {"key": "competitor_analysis", "label": "경쟁·대안 분석", "required": false, "risk_if_missing": "차별성 주장이 검증되지 않는다."},
+        {"key": "budget_plan", "label": "예산 사용계획", "required": false, "risk_if_missing": "지원금 사용 타당성과 실행 계획이 약해진다."},
+        {"key": "milestones", "label": "추진 일정", "required": false, "risk_if_missing": "실행 가능성과 관리 역량을 보여주기 어렵다."},
+        {"key": "kpi", "label": "성과지표", "required": false, "risk_if_missing": "지원 후 성과를 측정하기 어렵다."}
+      ]
+    }
+  ]
+}

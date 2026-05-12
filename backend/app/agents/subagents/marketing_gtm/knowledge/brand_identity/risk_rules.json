@@ -1,0 +1,46 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_core_brand_fields",
+      "level": "high",
+      "trigger": "target_customer, problem, offer, differentiation 중 하나 이상이 비어 있음",
+      "message": "브랜드 정체성의 핵심 입력이 부족하면 업종과 무관한 일반 문구나 흔한 이름으로 흐를 수 있습니다.",
+      "recommended_action": "타깃 고객, 고객 문제, 핵심 제안, 차별점을 한 문장씩 먼저 확정합니다."
+    },
+    {
+      "id": "brand_name_ip_check_needed",
+      "level": "high",
+      "trigger": "브랜드명 후보가 있으나 상표/IP 검토 상태가 명확하지 않음",
+      "message": "브랜드명, 슬로건, 로고를 검토 없이 확정하면 상표 충돌이나 리브랜딩 비용이 생길 수 있습니다.",
+      "recommended_action": "브랜드명 후보를 legal_compliance_ip_check로 넘겨 상표, 도메인, SNS 계정명 선행조사를 진행합니다."
+    },
+    {
+      "id": "proof_assets_missing",
+      "level": "medium",
+      "trigger": "신뢰 증거 또는 proof_assets가 비어 있음",
+      "message": "신뢰 증거가 없으면 브랜드 메시지가 주장만 있고 설득 근거가 약해질 수 있습니다.",
+      "recommended_action": "리뷰, 제작 과정, 전후 비교, 인증, 포트폴리오, 고객 사례 등 사용할 증거를 정리합니다."
+    },
+    {
+      "id": "overclaim_without_proof",
+      "level": "high",
+      "trigger": "최고, 1등, 유일, 완벽 등 강한 표현이 있으나 증거가 부족함",
+      "message": "검증되지 않은 과장 표현은 신뢰 하락과 광고·표시 리스크로 이어질 수 있습니다.",
+      "recommended_action": "강한 표현을 구체적 근거가 있는 표현으로 바꾸거나 증빙 자료를 확보합니다."
+    },
+    {
+      "id": "competitor_context_missing",
+      "level": "medium",
+      "trigger": "비교 경쟁자 정보가 비어 있음",
+      "message": "경쟁자 정보가 없으면 차별점과 검색 혼동 가능성을 충분히 점검하기 어렵습니다.",
+      "recommended_action": "직접 경쟁자 3개와 대체재 2개를 정리해 네이밍과 포지셔닝을 비교합니다."
+    },
+    {
+      "id": "tone_or_values_missing",
+      "level": "low",
+      "trigger": "tone 또는 brand_values가 비어 있음",
+      "message": "톤앤매너와 브랜드 가치가 없으면 콘텐츠, 상세페이지, CS 문구가 서로 다르게 보일 수 있습니다.",
+      "recommended_action": "브랜드가 지킬 말투와 금지 표현, 핵심 가치 3개를 정합니다."
+    }
+  ]
+}

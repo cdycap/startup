@@ -1,0 +1,48 @@
+{
+  "pack_id": "marketing_gtm_brand_identity_v1",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "brand_positioning_message_stack",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_brand_identity",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "title": "브랜드 포지셔닝·메시지 계층 기준",
+      "summary": "브랜드 정체성은 타깃 고객, 고객 문제, 핵심 제안, 차별 근거, 신뢰 증거, 행동 요청을 한 흐름으로 연결해야 한다.",
+      "tags": ["브랜드", "포지셔닝", "메시지", "한문장소개"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "brand_naming_evaluation",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_brand_identity",
+      "source_type": "internal_checklist",
+      "authority_level": "internal",
+      "title": "브랜드 네이밍 평가 기준",
+      "summary": "브랜드명 후보는 기억 용이성, 업종 적합성, 검색성, 발음성, 확장성, 경쟁자와의 혼동 가능성 기준으로 비교한다.",
+      "tags": ["네이밍", "브랜드명", "검색성", "경쟁자"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "brand_ip_handoff_guardrail",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_brand_identity",
+      "source_type": "handoff_rule",
+      "authority_level": "internal",
+      "title": "상표/IP 검토 handoff 기준",
+      "summary": "브랜드명, 슬로건, 로고, 도메인, SNS 계정명은 마케팅 확정 전에 상표/IP 선행조사와 법무 검토로 넘긴다.",
+      "tags": ["상표", "IP", "슬로건", "도메인", "법무연계"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": true
+    }
+  ]
+}

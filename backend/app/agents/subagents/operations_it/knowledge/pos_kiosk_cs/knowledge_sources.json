@@ -1,0 +1,48 @@
+{
+  "pack_id": "operations_it_pos_kiosk_cs_mvp",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "tool_stack_flow_standard",
+      "title": "POS·주문·CS 도구 흐름 기준",
+      "domain": "operations_it",
+      "subagent": "operations_it_pos_kiosk_cs",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "tags": ["POS", "kiosk", "order", "payment", "reservation", "CS"],
+      "summary": "도구 선택은 기능 목록보다 주문, 결제, 예약, 재고, 고객기록, CS 상태값이 끊기지 않고 이어지는지 기준으로 판단해야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "integration_failure_guardrail",
+      "title": "연동 실패·수동 처리 기준",
+      "domain": "operations_it",
+      "subagent": "operations_it_pos_kiosk_cs",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "tags": ["integration", "manual_process", "settlement", "refund", "stock"],
+      "summary": "메뉴·옵션, 결제 취소, 부분 환불, 재고 차감, 예약 변경, 리뷰/CS 상태값은 연동 실패 시 수동 처리 담당자와 확인 위치가 필요하다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "customer_data_access_standard",
+      "title": "고객정보·접근권한 기준",
+      "domain": "operations_it",
+      "subagent": "operations_it_pos_kiosk_cs",
+      "source_type": "internal_checklist",
+      "authority_level": "internal",
+      "tags": ["privacy", "customer_data", "access_role", "retention", "handoff"],
+      "summary": "고객 연락처, 주문/예약 이력, 결제·환불 상태, 리뷰·CS 기록은 최소 수집, 목적별 접근권한, 보관 위치, 삭제 기준을 정하고 필요 시 개인정보 검토로 넘겨야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": true
+    }
+  ]
+}

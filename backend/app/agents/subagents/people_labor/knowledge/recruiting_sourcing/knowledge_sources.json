@@ -1,0 +1,48 @@
+{
+  "pack_id": "people_labor_recruiting_sourcing_mvp",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "recruiting_condition_table_standard",
+      "title": "채용 조건표 기준",
+      "domain": "people_labor",
+      "subagent": "people_labor_recruiting_sourcing",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "tags": ["recruiting", "job_post", "role", "condition"],
+      "summary": "채용 공고 전에는 역할, 근무 형태, 근무 시간, 보상, 필수 역량, 평가 기준을 한 장 조건표로 정리해야 지원자 기대와 실제 업무가 어긋나지 않는다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "sourcing_channel_fit_framework",
+      "title": "소싱 채널 적합성 기준",
+      "domain": "people_labor",
+      "subagent": "people_labor_recruiting_sourcing",
+      "source_type": "internal_checklist",
+      "authority_level": "internal",
+      "tags": ["sourcing", "channel", "candidate", "portfolio", "local"],
+      "summary": "채용 채널은 역할 유형에 따라 달라져야 한다. 현장 알바는 지역/생활권 채널, 숙련 생산직은 직무 커뮤니티와 추천, 콘텐츠·전문직은 포트폴리오 확인 채널이 중요하다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "candidate_evaluation_guardrail",
+      "title": "후보자 평가·실무검증 기준",
+      "domain": "people_labor",
+      "subagent": "people_labor_recruiting_sourcing",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "tags": ["interview", "scorecard", "trial", "risk_signal"],
+      "summary": "면접은 인상 평가가 아니라 필수 역량, 근무 가능성, 커뮤니케이션, 실무 과제, 위험 신호를 같은 기준으로 확인해야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    }
+  ]
+}

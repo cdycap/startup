@@ -1,0 +1,48 @@
+{
+  "pack_id": "marketing_gtm_content_seo_mvp",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "content_seo_search_intent_framework",
+      "title": "검색 의도 기반 콘텐츠 설계 기준",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_content_seo",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "tags": ["SEO", "search_intent", "keyword", "content_pillar"],
+      "summary": "SEO 콘텐츠는 단일 키워드 나열이 아니라 인지형, 비교형, 전환형 검색 의도를 나누고 각 의도에 맞는 콘텐츠와 CTA를 연결해야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "content_conversion_guardrail",
+      "title": "콘텐츠-전환 연결 기준",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_content_seo",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "tags": ["landing", "CTA", "conversion", "CRM", "measurement"],
+      "summary": "콘텐츠는 조회수나 노출만으로 끝나면 안 되며 랜딩 메시지, CTA, 측정 이벤트, CRM 후속 메시지까지 연결되어야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "content_calendar_operation_standard",
+      "title": "콘텐츠 캘린더 운영 기준",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_content_seo",
+      "source_type": "internal_checklist",
+      "authority_level": "internal",
+      "tags": ["calendar", "cadence", "owner", "proof", "repurpose"],
+      "summary": "콘텐츠 캘린더는 발행 주기, 채널, 담당자, 소재 출처, 신뢰 근거, 성과 확인 기준을 함께 가져야 지속 가능하다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    }
+  ]
+}

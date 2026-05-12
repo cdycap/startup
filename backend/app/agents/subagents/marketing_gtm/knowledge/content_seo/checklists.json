@@ -1,0 +1,22 @@
+{
+  "checklists": [
+    {
+      "id": "content_seo_core_inputs",
+      "title": "Content & SEO 핵심 입력",
+      "items": [
+        {"key": "business_type", "label": "업종/창업아이템", "required": true},
+        {"key": "target_customer", "label": "타깃 고객", "required": true},
+        {"key": "content_topic", "label": "콘텐츠 주제", "required": true},
+        {"key": "keyword", "label": "핵심 키워드", "required": true},
+        {"key": "channel", "label": "콘텐츠 채널", "required": true},
+        {"key": "conversion_goal", "label": "전환 목표", "required": true},
+        {"key": "offer", "label": "핵심 제안", "required": false},
+        {"key": "cadence", "label": "발행 주기", "required": false},
+        {"key": "proof_assets", "label": "신뢰 근거/증거 자료", "required": false},
+        {"key": "owner", "label": "콘텐츠 담당자", "required": false},
+        {"key": "measurement_event", "label": "측정 이벤트", "required": false},
+        {"key": "landing_url", "label": "랜딩/예약/구매 연결 위치", "required": false}
+      ]
+    }
+  ]
+}

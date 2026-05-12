@@ -1,0 +1,46 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_core_inventory_fields",
+      "level": "high",
+      "trigger": "관리 품목, 발주 주기, 공급처, 리드타임 중 필수 항목 누락",
+      "message": "발주·재고 핵심 정보가 비어 있으면 품절, 과잉재고, 긴급 구매가 반복될 수 있습니다.",
+      "recommended_action": "우선 관리 품목, 발주 주기, 공급처, 리드타임을 기준표로 먼저 확정합니다."
+    },
+    {
+      "id": "stock_rules_missing",
+      "level": "high",
+      "trigger": "minimum_stock, reorder_point, safety_stock 누락",
+      "message": "최소재고·재주문점·안전재고가 없으면 발주 판단이 감에 의존하게 됩니다.",
+      "recommended_action": "주요 품목부터 일평균 사용량, 리드타임, 안전재고를 기준으로 재주문점을 정합니다."
+    },
+    {
+      "id": "supplier_backup_missing",
+      "level": "medium",
+      "trigger": "backup_supplier 또는 suppliers 부족",
+      "message": "대체 공급처가 없으면 품절, 가격 인상, 납품 지연에 취약합니다.",
+      "recommended_action": "핵심 품목마다 주 공급처와 대체 공급처를 최소 1개씩 비교합니다."
+    },
+    {
+      "id": "waste_control_missing",
+      "level": "medium",
+      "trigger": "waste_risk 또는 waste_controls 누락",
+      "message": "폐기·손실 기준이 없으면 원가율이 올라가도 원인을 추적하기 어렵습니다.",
+      "recommended_action": "폐기량, 유통기한, 파손, 반품, 장기 체류 재고를 품목별로 기록합니다."
+    },
+    {
+      "id": "recording_tool_missing",
+      "level": "medium",
+      "trigger": "recording_tools 누락",
+      "message": "재고 기록 도구가 없으면 입고, 사용, 폐기, 품절, 대체 발주 이력이 끊길 수 있습니다.",
+      "recommended_action": "POS, 발주 시트, 재고 앱, 노션 등 하나의 기록 위치를 정하고 마감 절차와 연결합니다."
+    },
+    {
+      "id": "cost_moq_missing",
+      "level": "low",
+      "trigger": "unit_cost 또는 moq 누락",
+      "message": "단가와 최소주문수량이 없으면 현금이 묶이거나 소량 구매 원가가 커질 수 있습니다.",
+      "recommended_action": "공급처별 단가, 최소주문수량, 배송비, 결제 조건을 비교표에 추가합니다."
+    }
+  ]
+}

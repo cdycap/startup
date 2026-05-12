@@ -1,0 +1,48 @@
+{
+  "pack_id": "marketing_gtm_growth_crm_v1",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "ev_crm_funnel_retention_standard",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_growth_crm",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "title": "CRM 퍼널·리텐션 설계 기준",
+      "summary": "CRM은 고객 세그먼트, 퍼널 단계, 재방문 목표, 발송 시점, 후속 행동, 측정 지표를 하나의 루프로 연결해야 한다.",
+      "tags": ["CRM", "퍼널", "리텐션", "재방문"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "ev_crm_message_frequency_guardrail",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_growth_crm",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "title": "CRM 메시지 빈도·피로도 기준",
+      "summary": "쿠폰, 리뷰 요청, 재방문 메시지는 목적과 세그먼트를 분리하고 발송 빈도와 중단 기준을 정해야 브랜드 피로도를 줄일 수 있다.",
+      "tags": ["메시지", "쿠폰", "리뷰", "피로도"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "ev_crm_privacy_pipa_handoff_standard",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_growth_crm",
+      "source_type": "handoff_rule",
+      "authority_level": "internal",
+      "title": "개인정보·마케팅 수신 동의 handoff 기준",
+      "summary": "고객 연락처, 구매/방문 이력, 리뷰 요청, 쿠폰 발송은 수집 목적, 마케팅 수신 동의, 보관 기간, 수신 거부 방법을 검토해야 한다.",
+      "tags": ["개인정보", "PIPA", "수신동의", "수신거부"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": true
+    }
+  ]
+}

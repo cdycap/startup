@@ -1,0 +1,48 @@
+{
+  "pack_id": "marketing_gtm_strategy_mvp",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "gtm_hypothesis_framework",
+      "title": "GTM 가설 설계 기준",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_strategy",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "tags": ["GTM", "ICP", "offer", "channel", "launch"],
+      "summary": "초기 GTM은 넓은 시장 전체가 아니라 하나의 ICP, 하나의 고객 문제, 하나의 핵심 제안, 하나의 주요 전환 행동으로 검증 범위를 좁혀야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "gtm_experiment_measurement_standard",
+      "title": "GTM 실험·측정 기준",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_strategy",
+      "source_type": "internal_checklist",
+      "authority_level": "internal",
+      "tags": ["experiment", "traction", "conversion", "metric", "budget"],
+      "summary": "첫 GTM 실험은 목표 기간, 예산, 채널, 전환 행동, 성공 기준, 다음 액션을 함께 정의해야 학습 가능한 실험이 된다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "gtm_channel_focus_guardrail",
+      "title": "초기 채널 분산 위험 기준",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_strategy",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "tags": ["channel", "focus", "budget", "message", "handoff"],
+      "summary": "초기 단계에서 고객군, 메시지, 채널을 동시에 넓히면 예산과 실행력이 분산되어 어떤 가설이 맞았는지 판단하기 어렵다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": false
+    }
+  ]
+}

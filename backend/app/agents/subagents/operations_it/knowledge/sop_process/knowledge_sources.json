@@ -1,0 +1,48 @@
+{
+  "pack_id": "operations_it_sop_process_mvp",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "sop_core_operating_standard",
+      "title": "운영 SOP 핵심 기준",
+      "domain": "operations_it",
+      "subagent": "operations_it_sop_process",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "tags": ["SOP", "opening", "closing", "quality", "exception", "owner"],
+      "summary": "SOP는 반복 업무, 담당자, 완료 기준, 기록 위치, 예외 처리 흐름을 함께 정의해야 실제 운영에서 누락과 편차를 줄일 수 있다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "sop_exception_recording_guardrail",
+      "title": "예외 처리·기록 기준",
+      "domain": "operations_it",
+      "subagent": "operations_it_sop_process",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "tags": ["exception", "CS", "refund", "record", "handoff"],
+      "summary": "품절, 지연, 환불, 고객 불만, 담당자 부재 같은 예외는 즉시 처리, 승인, 고객 안내, 사후 기록의 4단계로 남겨야 재발 방지와 책임 분리가 가능하다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "sop_tool_handoff_standard",
+      "title": "재고·POS·CS 연결 기준",
+      "domain": "operations_it",
+      "subagent": "operations_it_sop_process",
+      "source_type": "internal_checklist",
+      "authority_level": "internal",
+      "tags": ["inventory", "POS", "CS", "handoff", "workflow"],
+      "summary": "운영 SOP의 오픈·마감, 품질 체크, 예외 기록은 발주·재고, POS·예약·CS 도구와 연결되어야 운영 데이터가 끊기지 않는다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "checklists": [
+    {
+      "id": "worker_status_fact_check",
+      "title": "근로자성 실태 확인 체크리스트",
+      "items": [
+        {"key": "worker_type", "label": "계약서상 형태", "required": true, "risk_if_missing": "계약 명칭과 실제 운영 방식 비교가 어렵다."},
+        {"key": "fixed_schedule", "label": "고정 근무시간 여부", "required": true, "risk_if_missing": "시간 구속성 판단이 어렵다."},
+        {"key": "work_location_controlled", "label": "근무장소 지정 여부", "required": true, "risk_if_missing": "장소 통제 여부 판단이 어렵다."},
+        {"key": "supervision_level", "label": "지휘감독 수준", "required": true, "risk_if_missing": "종속성 판단의 핵심 정보가 빠진다."},
+        {"key": "payment_type", "label": "보수 방식", "required": true, "risk_if_missing": "임금성·성과물 대가 여부를 판단하기 어렵다."},
+        {"key": "can_substitute", "label": "대체 수행 가능 여부", "required": true, "risk_if_missing": "독립사업자성 판단이 약해진다."},
+        {"key": "has_multiple_clients", "label": "복수 고객 여부", "required": true, "risk_if_missing": "전속성 판단이 어렵다."}
+      ]
+    },
+    {
+      "id": "freelancer_operation_design",
+      "title": "프리랜서·외주 운영 정비 체크리스트",
+      "items": [
+        {"key": "work_result_based", "label": "성과물 중심 계약", "required": false, "risk_if_missing": "근무 과정 통제로 보일 수 있다."},
+        {"key": "uses_own_tools", "label": "본인 장비·계정 사용", "required": false, "risk_if_missing": "회사 종속성이 강해 보일 수 있다."},
+        {"key": "sets_own_price", "label": "가격 결정·협상권", "required": false, "risk_if_missing": "보수의 독립성이 약해질 수 있다."},
+        {"key": "bears_profit_loss", "label": "비용·손익 부담", "required": false, "risk_if_missing": "사업자성이 약하게 보일 수 있다."},
+        {"key": "uses_own_business_name", "label": "사업자 명의 사용", "required": false, "risk_if_missing": "거래 주체의 독립성이 약해질 수 있다."}
+      ]
+    }
+  ]
+}

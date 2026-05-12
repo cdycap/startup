@@ -1,0 +1,39 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_worker_status_facts",
+      "level": "medium",
+      "trigger": "근로자성 필수 실태 항목 누락",
+      "message": "계약 형태, 시간·장소 통제, 지휘감독, 보수 방식, 대체 가능성 정보가 부족하면 근로자성 예비 분류가 흔들릴 수 있다.",
+      "recommended_action": "실태 확인 체크리스트를 먼저 채우고 계약서 문구와 실제 운영 방식을 비교한다."
+    },
+    {
+      "id": "high_subordination_risk",
+      "level": "high",
+      "trigger": "근로자성 점수 high",
+      "message": "고정근무, 장소 통제, 지휘감독, 대체 수행 불가, 전속성 등 종속성 신호가 강하면 프리랜서/외주 계약 유지 리스크가 높다.",
+      "recommended_action": "실제 지휘감독이 필요하다면 근로계약 전환과 임금·4대보험 검토로 넘긴다."
+    },
+    {
+      "id": "freelancer_contract_conflict",
+      "level": "high",
+      "trigger": "프리랜서/외주 명칭과 근로자성 신호 충돌",
+      "message": "계약 명칭은 프리랜서·외주인데 실제 운영이 근로자에 가까우면 소급 임금, 보험, 퇴직금, 계약해지 분쟁 리스크가 생길 수 있다.",
+      "recommended_action": "산출물·납기·검수 중심으로 운영을 재설계하거나 근로계약으로 전환한다."
+    },
+    {
+      "id": "independence_evidence_weak",
+      "level": "medium",
+      "trigger": "독립사업자성 신호 부족",
+      "message": "대체 가능성, 복수 고객, 본인 장비, 가격 결정권, 손익 부담 같은 독립사업자성 증빙이 부족하다.",
+      "recommended_action": "프리랜서 계약을 유지하려면 독립사업자성 신호를 계약서와 실제 운영 증빙으로 남긴다."
+    },
+    {
+      "id": "expert_review_required",
+      "level": "high",
+      "trigger": "근로자성 최종 판단 필요",
+      "message": "근로자성은 개별 사실관계와 실제 운영 증빙에 따라 달라질 수 있어 최종 판단은 전문가 검토가 필요하다.",
+      "recommended_action": "계약 체결 전 노무 전문가에게 계약서와 실제 운영 방식을 함께 검토받는다."
+    }
+  ]
+}

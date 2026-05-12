@@ -1,0 +1,58 @@
+{
+  "pack_id": "people_labor_contract_insurance_kr_mvp",
+  "version": "2026-05-08",
+  "description": "근로계약·4대보험 에이전트의 MVP 지식팩. 공식 기준, 내부 체크리스트, 템플릿, 리스크 룰을 분리해 LLM 답변의 근거와 누락 점검에 사용한다.",
+  "sources": [
+    {
+      "doc_id": "moel_labor_contract_required_terms",
+      "title": "근로계약서 필수 근로조건",
+      "domain": "people_labor",
+      "subagent": "people_labor_contract_insurance",
+      "source_type": "official_guideline",
+      "authority_level": "official",
+      "jurisdiction": "KR",
+      "business_types": ["all"],
+      "tags": ["근로계약", "임금", "근로시간", "휴게", "휴일", "업무내용", "근무장소"],
+      "effective_date": "2026-01-01",
+      "last_verified_at": "2026-05-04",
+      "risk_level": "high",
+      "citation_required": true,
+      "expert_review_required": true,
+      "summary": "근로계약서에는 임금, 소정근로시간, 휴게시간, 근무일/휴일, 연차·유급휴가, 업무내용, 근무장소를 서면으로 명확히 적고 교부해야 한다."
+    },
+    {
+      "doc_id": "minimum_wage_2026_kr",
+      "title": "2026년 최저임금 기준",
+      "domain": "people_labor",
+      "subagent": "people_labor_contract_insurance",
+      "source_type": "official_guideline",
+      "authority_level": "official",
+      "jurisdiction": "KR",
+      "business_types": ["all"],
+      "tags": ["최저임금", "시급", "월급", "임금검산"],
+      "effective_date": "2026-01-01",
+      "last_verified_at": "2026-05-04",
+      "risk_level": "high",
+      "citation_required": true,
+      "expert_review_required": true,
+      "summary": "2026년 적용 최저임금과 월 환산 기준은 임금 조건 검산의 기준값으로 사용한다."
+    },
+    {
+      "doc_id": "social_insurance_precheck_kr",
+      "title": "4대보험 사전 점검 기준",
+      "domain": "people_labor",
+      "subagent": "people_labor_contract_insurance",
+      "source_type": "official_guideline",
+      "authority_level": "official",
+      "jurisdiction": "KR",
+      "business_types": ["all"],
+      "tags": ["4대보험", "국민연금", "건강보험", "고용보험", "산재보험", "입사신고"],
+      "effective_date": "2026-01-01",
+      "last_verified_at": "2026-05-04",
+      "risk_level": "high",
+      "citation_required": true,
+      "expert_review_required": true,
+      "summary": "근로자를 사용하는 사업장은 국민연금, 건강보험, 고용보험, 산재보험 적용 여부와 신고 절차를 사전에 확인해야 한다."
+    }
+  ]
+}

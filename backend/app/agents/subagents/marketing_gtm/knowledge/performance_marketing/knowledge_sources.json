@@ -1,0 +1,48 @@
+{
+  "pack_id": "marketing_gtm_performance_marketing_v1",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "ev_performance_campaign_hypothesis_standard",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_performance_marketing",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "title": "퍼포먼스 캠페인 가설 기준",
+      "summary": "초기 광고는 타깃 고객, 채널, 메시지, 랜딩, 전환 이벤트, 예산 상한, 중단 기준을 하나의 실험 가설로 묶어야 한다.",
+      "tags": ["퍼포먼스마케팅", "캠페인", "실험", "전환"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "ev_cac_budget_measurement_standard",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_performance_marketing",
+      "source_type": "internal_calculation_standard",
+      "authority_level": "internal",
+      "title": "예산·CAC·측정 기준",
+      "summary": "광고 예산은 학습비, 확장비, 예비비로 나누고 CAC는 객단가, 마진, 전환 품질 이벤트와 함께 검토한다.",
+      "tags": ["예산", "CAC", "ROAS", "측정", "전환이벤트"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "ev_landing_tracking_guardrail",
+      "domain": "marketing_gtm",
+      "subagent": "marketing_gtm_performance_marketing",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "title": "랜딩·추적 선행 점검 기준",
+      "summary": "전환 이벤트와 랜딩 CTA가 없으면 광고 성과를 해석할 수 없으므로 집행 전 추적 이벤트와 중단 기준을 확정한다.",
+      "tags": ["랜딩페이지", "트래킹", "CTA", "중단기준"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": false
+    }
+  ]
+}

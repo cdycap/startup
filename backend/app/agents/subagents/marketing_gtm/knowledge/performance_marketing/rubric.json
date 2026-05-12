@@ -1,0 +1,36 @@
+{
+  "rubric_id": "performance_campaign_readiness_v1",
+  "version": "2026-05-11",
+  "criteria": [
+    {
+      "key": "target_channel_fit",
+      "label": "타깃·채널 적합성",
+      "max_score": 20,
+      "required_keys": ["target_customer", "channel"]
+    },
+    {
+      "key": "conversion_definition",
+      "label": "전환 목표·이벤트 정의",
+      "max_score": 25,
+      "required_keys": ["conversion_goal", "tracking_events"]
+    },
+    {
+      "key": "budget_cac_logic",
+      "label": "예산·CAC·손익 기준",
+      "max_score": 25,
+      "required_keys": ["monthly_ad_budget", "target_cac", "average_order_value", "gross_margin_rate"]
+    },
+    {
+      "key": "landing_readiness",
+      "label": "랜딩·CTA 준비도",
+      "max_score": 20,
+      "required_keys": ["landing_page_status"]
+    },
+    {
+      "key": "experiment_control",
+      "label": "실험 통제·중단 기준",
+      "max_score": 10,
+      "required_keys": ["experiment_duration_days", "stop_loss_rule"]
+    }
+  ]
+}

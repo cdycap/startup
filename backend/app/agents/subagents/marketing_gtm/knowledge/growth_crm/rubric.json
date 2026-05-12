@@ -1,0 +1,36 @@
+{
+  "rubric_id": "growth_crm_readiness_v1",
+  "version": "2026-05-11",
+  "criteria": [
+    {
+      "key": "segment_funnel_fit",
+      "label": "세그먼트·퍼널 적합성",
+      "max_score": 25,
+      "required_keys": ["customer_segment", "funnel_stage"]
+    },
+    {
+      "key": "channel_message_timing",
+      "label": "채널·발송 시점 정의",
+      "max_score": 20,
+      "required_keys": ["crm_channel", "message_timing"]
+    },
+    {
+      "key": "retention_offer_loop",
+      "label": "리텐션 목표·혜택 루프",
+      "max_score": 20,
+      "required_keys": ["retention_goal", "coupon_offer"]
+    },
+    {
+      "key": "privacy_consent_readiness",
+      "label": "개인정보·수신 동의 준비도",
+      "max_score": 25,
+      "required_keys": ["consent_status", "personal_data_used", "unsubscribe_flow"]
+    },
+    {
+      "key": "measurement_readiness",
+      "label": "성과 측정 준비도",
+      "max_score": 10,
+      "required_keys": ["success_metric"]
+    }
+  ]
+}

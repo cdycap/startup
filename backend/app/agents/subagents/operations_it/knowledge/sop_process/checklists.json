@@ -1,0 +1,20 @@
+{
+  "checklists": [
+    {
+      "id": "sop_core_inputs",
+      "title": "SOP 핵심 입력",
+      "items": [
+        {"key": "business_type", "label": "업종/창업아이템", "required": true},
+        {"key": "operation_type", "label": "운영 방식", "required": true},
+        {"key": "opening_tasks", "label": "오픈 업무", "required": true},
+        {"key": "closing_tasks", "label": "마감 업무", "required": true},
+        {"key": "quality_checks", "label": "품질 체크 기준", "required": true},
+        {"key": "exception_flow", "label": "예외 상황/예외 처리 흐름", "required": true},
+        {"key": "owner", "label": "운영 책임자", "required": true},
+        {"key": "role_owner", "label": "역할별 담당자", "required": false},
+        {"key": "record_location", "label": "기록 위치/도구", "required": false},
+        {"key": "handoff_targets", "label": "재고·POS·CS 연결 대상", "required": false}
+      ]
+    }
+  ]
+}

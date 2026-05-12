@@ -1,0 +1,23 @@
+{
+  "checklists": [
+    {
+      "id": "recruiting_core_inputs",
+      "title": "채용전략·소싱 핵심 입력",
+      "items": [
+        {"key": "business_type", "label": "업종/창업아이템", "required": true},
+        {"key": "role", "label": "채용하려는 역할", "required": true},
+        {"key": "employment_type", "label": "근무 형태", "required": true},
+        {"key": "required_skills", "label": "필수 역량", "required": true},
+        {"key": "schedule", "label": "근무 일정/투입 시간", "required": true},
+        {"key": "compensation_range", "label": "보상 범위", "required": true},
+        {"key": "region", "label": "근무 지역/방식", "required": false},
+        {"key": "experience_level", "label": "경력 수준", "required": false},
+        {"key": "urgency", "label": "채용 시점/마감일", "required": false},
+        {"key": "hiring_goal", "label": "채용 목표", "required": false},
+        {"key": "evaluation_criteria", "label": "평가 기준", "required": false},
+        {"key": "trial_task", "label": "실무 검증 과제", "required": false},
+        {"key": "contract_review_needed", "label": "계약/노무 검토 필요 여부", "required": false}
+      ]
+    }
+  ]
+}

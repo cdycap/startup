@@ -1,0 +1,68 @@
+{
+  // 서브에이전트가 매니저에게 돌려주는 공통 AgentRunResponse 결과입니다.
+  // 모든 서브에이전트 결과는 이 구조를 따라야 도메인 매니저와 오케스트레이터가 안정적으로 취합할 수 있습니다.
+  "request_id": "1_market_validation_problem_discovery",
+  "agent": "문제 발굴 에이전트",
+
+  // completed, needs_more_input, blocked, needs_expert_review, failed 중 하나입니다.
+  "status": "completed",
+
+  // 사용자에게 보여줄 핵심 요약입니다.
+  "summary": "카페 창업 아이템의 고객 문제를 검증 가능한 가설로 정리했습니다.",
+
+  // 핵심 발견사항입니다.
+  "findings": [
+    {
+      "title": "고객 문제 가설",
+      "detail": "타깃 고객이 겪는 핵심 문제를 인터뷰로 검증합니다.",
+      "impact": "high",
+      "evidence_ids": []
+    }
+  ],
+
+  // 리스크와 권장 대응입니다.
+  "risks": [
+    {
+      "type": "market",
+      "level": "medium",
+      "description": "고객 문제가 실제 구매 상황과 연결되지 않을 수 있습니다.",
+      "recommended_action": "타깃 고객 인터뷰를 진행합니다."
+    }
+  ],
+
+  // 이어서 해야 할 행동입니다.
+  "next_actions": [
+    {
+      "title": "문제 인터뷰 질문 5개 작성",
+      "owner": "user",
+      "due_hint": "이번 주",
+      "priority": "P1"
+    }
+  ],
+
+  // 출처 목록입니다. 출처가 없으면 빈 배열을 유지합니다.
+  "evidence": [],
+
+  // 결과 신뢰도와 이유입니다.
+  "confidence": {
+    "score": 0.72,
+    "reason": "초기 입력과 플레이북 기반의 정성 가설입니다."
+  },
+
+  // 다음에 이어서 처리할 매니저 또는 서브에이전트 제안입니다.
+  "handoff": {
+    "suggested_next_manager": "market_validation",
+    "suggested_next_agent": "market_validation_competitive_positioning",
+    "reason": "문제 가설 이후 경쟁자와 대체재를 확인합니다."
+  },
+
+  // (선택) 도메인별 구조화 산출물.
+  // findings/risks/next_actions로 담기 어려운 표·차트·계산 payload를 dict 형태로 담습니다.
+  // 모르는 키는 매니저/UI가 무시합니다. 예: 상권 도메인은 trade_area_report payload를 넣습니다.
+  "artifacts": {
+    "trade_area_report": {
+      "schema_version": "trade_area_report.v1"
+      // 도메인별 스키마 본문은 각 도메인 가이드를 따릅니다.
+    }
+  }
+}

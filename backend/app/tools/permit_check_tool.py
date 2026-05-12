@@ -1,0 +1,1 @@
+"""Permit check tool placeholder."""

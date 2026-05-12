@@ -1,0 +1,39 @@
+{
+  // 도메인 매니저가 자기 도메인 안에서 실행할 서브에이전트를 선택한 계획입니다.
+  // 오케스트레이터는 58개 서브에이전트를 직접 고르지 않고, 각 매니저의 plan_subagents()에 위임합니다.
+  "manager_id": "market_validation",
+  "manager_name": "사업아이템·시장검증 매니저",
+
+  // 이 매니저가 필요한 이유입니다.
+  "reason": "고객 문제, 수요, 검증 가설을 먼저 확인해야 합니다.",
+
+  // 매니저가 선택한 서브에이전트 목록입니다.
+  "selected_subagents": [
+    {
+      // 공식 서브에이전트 ID입니다.
+      "agent_id": "market_validation_problem_discovery",
+
+      // 이 서브에이전트가 수행할 목표입니다.
+      "objective": "고객 문제와 창업 아이템의 검증 가설을 먼저 구조화",
+
+      // 선택 이유입니다.
+      "reason": "검증 질문에서는 해결책보다 고객 문제 확인이 선행되어야 합니다.",
+
+      // auto_selected, candidate, excluded 중 하나입니다.
+      "selection_status": "auto_selected",
+
+      // 서브에이전트 라우팅 점수입니다.
+      "routing_score": 0.7,
+
+      // 같은 매니저 안에서의 실행 순서입니다.
+      "routing_order": 10,
+
+      // 선택에 영향을 준 신호입니다.
+      "matched_signals": [
+        "keyword:검증",
+        "business_type:cafe",
+        "base_required"
+      ]
+    }
+  ]
+}

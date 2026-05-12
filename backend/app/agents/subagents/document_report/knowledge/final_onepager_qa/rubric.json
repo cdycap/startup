@@ -1,0 +1,36 @@
+{
+  "rubric_id": "final_report_readiness_v1",
+  "version": "2026-05-11",
+  "criteria": [
+    {
+      "key": "summary_findings_readiness",
+      "label": "요약·주요 발견 완성도",
+      "max_score": 25,
+      "required_keys": ["session_summary", "key_findings"]
+    },
+    {
+      "key": "actionability_readiness",
+      "label": "실행계획 완성도",
+      "max_score": 25,
+      "required_keys": ["next_actions", "owner_map", "decision_deadline"]
+    },
+    {
+      "key": "risk_review_readiness",
+      "label": "리스크·전문가 검토 완성도",
+      "max_score": 20,
+      "required_keys": ["unresolved_risks", "high_risk_domains"]
+    },
+    {
+      "key": "evidence_quality_readiness",
+      "label": "출처·숫자 검증 준비도",
+      "max_score": 20,
+      "required_keys": ["source_list", "numeric_claims"]
+    },
+    {
+      "key": "qa_readiness",
+      "label": "예상 Q&A 준비도",
+      "max_score": 10,
+      "required_keys": ["qa_focus"]
+    }
+  ]
+}

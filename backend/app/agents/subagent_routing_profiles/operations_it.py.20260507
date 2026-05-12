@@ -1,0 +1,25 @@
+from app.agents.subagent_routing_profiles.types import SubagentRoutingProfile
+
+
+PROFILE_OVERRIDES: dict[str, SubagentRoutingProfile] = {
+    "operations_it_sop_process": {
+        "routing_order": 10,
+        "keywords": ["운영", "SOP", "프로세스", "오픈", "매뉴얼"],
+        "operation_types": ["offline_store", "takeout", "online", "hybrid"],
+        "goals": ["setup", "operation_check"],
+        "base_required": True,
+    },
+    "operations_it_inventory_supplier": {
+        "routing_order": 20,
+        "keywords": ["발주", "재고", "공급처", "원가", "거래처"],
+        "business_types": ["cafe", "restaurant", "beauty", "fitness"],
+        "operation_types": ["offline_store", "takeout"],
+        "goals": ["setup", "operation_check", "finance_check"],
+    },
+    "operations_it_pos_kiosk_cs": {
+        "routing_order": 30,
+        "keywords": ["POS", "키오스크", "주문", "CS", "IT", "예약"],
+        "operation_types": ["offline_store", "takeout"],
+        "goals": ["setup", "operation_check"],
+    },
+}

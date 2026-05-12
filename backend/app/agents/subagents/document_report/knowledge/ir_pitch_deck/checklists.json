@@ -1,0 +1,23 @@
+{
+  "checklists": [
+    {
+      "id": "ir_core_deck_inputs",
+      "title": "IR Deck 핵심 입력",
+      "items": [
+        {"key": "business_name", "label": "회사명/사업명", "required": true},
+        {"key": "problem", "label": "고객 문제", "required": true},
+        {"key": "solution", "label": "해결방안", "required": true},
+        {"key": "target_customer", "label": "타깃 고객", "required": true},
+        {"key": "business_model", "label": "비즈니스모델/가격 구조", "required": false},
+        {"key": "traction", "label": "traction/검증 성과", "required": false},
+        {"key": "market_size", "label": "시장 규모/시장 근거", "required": false},
+        {"key": "competition", "label": "경쟁/대안과 차별점", "required": false},
+        {"key": "gtm_strategy", "label": "GTM/고객획득 전략", "required": false},
+        {"key": "team", "label": "팀 역량/실행 이력", "required": false},
+        {"key": "investment_ask", "label": "투자 요청 금액", "required": false},
+        {"key": "use_of_funds", "label": "자금 사용 계획", "required": false},
+        {"key": "milestones", "label": "투자 후 마일스톤", "required": false}
+      ]
+    }
+  ]
+}

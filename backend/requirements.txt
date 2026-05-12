@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+pydantic
+httpx
+pytest
+ruff
+mypy
+pypdf
+pyhwp
+six

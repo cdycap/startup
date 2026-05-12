@@ -1,0 +1,753 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>창업지원 AI 에이전트 4단 구조 설계 초안</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #647089;
+      --line: #dfe5ef;
+      --soft: #eef4ff;
+      --blue: #2563eb;
+      --green: #0f9f6e;
+      --orange: #d97706;
+      --red: #dc2626;
+      --purple: #7c3aed;
+      --shadow: 0 18px 48px rgba(23, 32, 51, 0.10);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.68;
+    }
+
+    header {
+      padding: 56px 24px 36px;
+      background: linear-gradient(135deg, #16213f 0%, #234067 52%, #215b59 100%);
+      color: #fff;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 14px;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      color: #dbeafe;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 5vw, 52px);
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 860px;
+      margin: 18px 0 0;
+      color: #d7e1ef;
+      font-size: 18px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(10px);
+    }
+
+    nav .wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    nav a {
+      flex: 0 0 auto;
+      padding: 8px 11px;
+      color: #31405c;
+      text-decoration: none;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    nav a:hover {
+      background: var(--soft);
+      color: var(--blue);
+    }
+
+    main {
+      padding: 34px 0 70px;
+    }
+
+    section {
+      margin: 0 0 28px;
+      padding: 28px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 16px;
+      font-size: 25px;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 28px 0 12px;
+      font-size: 19px;
+      line-height: 1.35;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: #31405c;
+    }
+
+    .lead {
+      font-size: 17px;
+      color: #31405c;
+    }
+
+    .note {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-left: 4px solid var(--blue);
+      background: #f5f8ff;
+      border-radius: 12px;
+      color: #2f3b52;
+    }
+
+    .diagram {
+      display: grid;
+      gap: 18px;
+      margin-top: 22px;
+    }
+
+    .layer {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .layer-label {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 110px;
+      padding: 18px;
+      border-radius: 14px;
+      color: #fff;
+      font-weight: 800;
+    }
+
+    .layer-label span {
+      margin-top: 4px;
+      font-size: 13px;
+      font-weight: 600;
+      color: rgba(255,255,255,0.84);
+    }
+
+    .l1 { background: #2563eb; }
+    .l2 { background: #0f766e; }
+    .l3 { background: #7c3aed; }
+    .l4 { background: #d97706; }
+
+    .layer-body {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfcff;
+    }
+
+    .flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .domain-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .pill-card {
+      min-height: 72px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fff;
+    }
+
+    .pill-card strong {
+      display: block;
+      margin-bottom: 4px;
+      color: #18233a;
+      font-size: 14px;
+    }
+
+    .pill-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .connector {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-weight: 800;
+      font-size: 18px;
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 18px;
+    }
+
+    .summary-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: #fbfcff;
+    }
+
+    .summary-card b {
+      display: block;
+      color: var(--blue);
+      font-size: 28px;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .summary-card span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 4px;
+      font-size: 14px;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 11px 12px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: #f1f5fb;
+      color: #26334d;
+      font-weight: 800;
+    }
+
+    td {
+      color: #35445e;
+      background: #fff;
+    }
+
+    .tag {
+      display: inline-block;
+      min-width: 46px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .tag.common { background: #dbeafe; color: #1d4ed8; }
+    .tag.item { background: #dcfce7; color: #047857; }
+    .tag.place { background: #ffedd5; color: #c2410c; }
+    .tag.legal { background: #fee2e2; color: #b91c1c; }
+    .tag.finance { background: #ede9fe; color: #6d28d9; }
+    .tag.ops { background: #e0f2fe; color: #0369a1; }
+
+    .small {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .agent-group {
+      margin-top: 20px;
+      padding-top: 6px;
+      border-top: 1px solid var(--line);
+    }
+
+    .agent-group:first-of-type {
+      border-top: 0;
+      padding-top: 0;
+    }
+
+    .code-block {
+      overflow-x: auto;
+      margin: 14px 0 0;
+      padding: 16px;
+      border-radius: 14px;
+      background: #101828;
+      color: #dbeafe;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+      color: #35445e;
+    }
+
+    li { margin: 4px 0; }
+
+    @media (max-width: 960px) {
+      .layer {
+        grid-template-columns: 1fr;
+      }
+      .flow-grid,
+      .domain-grid,
+      .summary-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      section { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">Startup AI Agent Architecture Draft</span>
+      <h1>창업지원 AI 에이전트<br />4단 구조 설계 초안</h1>
+      <p class="subtitle">사용자 인터페이스, 오케스트레이터, 도메인 매니저, 도메인별 서브에이전트로 나누고 58개 구현 대상 에이전트와 플레이북·도구·데이터 인터페이스를 정리한 본문 초안입니다.</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <a href="#architecture">4단 구조</a>
+      <a href="#managers">도메인 매니저</a>
+      <a href="#subagents">서브에이전트</a>
+      <a href="#interfaces">인터페이스</a>
+      <a href="#data-api">데이터/API</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="overview">
+      <h2>설계 방향</h2>
+      <p class="lead">창업지원 앱은 하나의 거대한 챗봇이 아니라, 사용자의 창업 상황을 진단하는 오케스트레이터와 각 전문 영역을 담당하는 도메인 매니저, 실제 기능을 수행하는 서브에이전트가 협업하는 구조로 설계합니다.</p>
+      <div class="summary-grid">
+        <div class="summary-card"><b>4</b><span>단계 계층 구조</span></div>
+        <div class="summary-card"><b>12</b><span>도메인 매니저</span></div>
+        <div class="summary-card"><b>58</b><span>구현 대상 서브에이전트</span></div>
+        <div class="summary-card"><b>Playbook</b><span>업종별 모드 흡수</span></div>
+      </div>
+      <div class="note">110개/133개 후보 목록은 별도 에이전트로 모두 만들지 않고, 58개 에이전트 안의 세부능력·업종별 플레이북·옵션 모듈로 흡수합니다.</div>
+    </section>
+
+    <section id="architecture">
+      <h2>1. 4단 에이전트 구조</h2>
+      <p>사용자 입력부터 최종 결과 생성까지의 흐름은 1단 사용자 인터페이스, 2단 오케스트레이터, 3단 도메인 매니저, 4단 도메인별 서브에이전트로 구성합니다.</p>
+
+      <div class="diagram">
+        <div class="layer">
+          <div class="layer-label l1">1단 사용자 인터페이스<span>Human & Input Layer</span></div>
+          <div class="layer-body">
+            <div class="flow-grid">
+              <div class="pill-card"><strong>채팅 인터페이스</strong><span>LLM이 단계별 질문을 던지고 자연어 답변을 수집</span></div>
+              <div class="pill-card"><strong>LLM 단계별 질문</strong><span>업종, 지역, 예산, 경험, 목표를 순차적으로 확인</span></div>
+              <div class="pill-card"><strong>UI 입력 폼</strong><span>예산, 지역, 창업 단계 등 정형 데이터 입력</span></div>
+              <div class="pill-card"><strong>문서 업로드</strong><span>사업계획서, 계약서, 견적서, 공고문 입력</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="connector">↓</div>
+
+        <div class="layer">
+          <div class="layer-label l2">2단 오케스트레이터<span>Master Orchestrator</span></div>
+          <div class="layer-body">
+            <div class="flow-grid">
+              <div class="pill-card"><strong>온보딩 진단</strong><span>창업자의 상태와 준비 수준 파악</span></div>
+              <div class="pill-card"><strong>창업 단계 판별</strong><span>아이디어, 준비, 오픈, 운영, 확장 단계 분류</span></div>
+              <div class="pill-card"><strong>창업 유형 분류</strong><span>카페, 쇼핑몰, SaaS, 학원 등 모드 선택</span></div>
+              <div class="pill-card"><strong>결과 통합</strong><span>도메인별 결과를 사용자 답변과 실행계획으로 합성</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="connector">↓</div>
+
+        <div class="layer">
+          <div class="layer-label l3">3단 도메인 매니저<span>Domain Manager Layer</span></div>
+          <div class="layer-body">
+            <div class="domain-grid">
+              <div class="pill-card"><strong>공통 운영 매니저</strong><span>온보딩, 메모리, 문서, 실행관리</span></div>
+              <div class="pill-card"><strong>사업아이템·시장검증 매니저</strong><span>문제, 고객, 시장, 경쟁, MVP</span></div>
+              <div class="pill-card"><strong>상권·부동산·입지 매니저</strong><span>상권, 점포, 임대료, 현장 리스크</span></div>
+              <div class="pill-card"><strong>법무·인허가·컴플라이언스 매니저</strong><span>등록, 계약, 약관, 개인정보, 인허가</span></div>
+              <div class="pill-card"><strong>금융·정책자금·투자 매니저</strong><span>지원사업, 정책자금, 투자, 텀시트</span></div>
+              <div class="pill-card"><strong>재무·세무·손익 매니저</strong><span>초기비용, BEP, 현금흐름, 세무</span></div>
+              <div class="pill-card"><strong>인력·조직·노무 매니저</strong><span>JD, 채용, 근로계약, 4대보험</span></div>
+              <div class="pill-card"><strong>마케팅·브랜드·GTM 매니저</strong><span>브랜드, 광고, 콘텐츠, CRM</span></div>
+              <div class="pill-card"><strong>운영·SOP·IT 매니저</strong><span>SOP, 재고, POS, CS</span></div>
+              <div class="pill-card"><strong>성장·스케일업·위기관리 매니저</strong><span>KPI, 데이터, 확장, 위기 대응</span></div>
+              <div class="pill-card"><strong>문서·리포트 생성 매니저</strong><span>사업계획서, IR, 최종 리포트</span></div>
+              <div class="pill-card"><strong>검증·출처·품질관리 매니저</strong><span>출처, 최신성, 숫자검산, 리스크</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="connector">↓</div>
+
+        <div class="layer">
+          <div class="layer-label l4">4단 서브에이전트<span>Specialist Agent Layer</span></div>
+          <div class="layer-body">
+            <div class="flow-grid">
+              <div class="pill-card"><strong>전문 기능 수행</strong><span>시장조사, 상권분석, 인허가 체크, BEP 해석 등</span></div>
+              <div class="pill-card"><strong>플레이북 적용</strong><span>카페, 쇼핑몰, SaaS, 학원 등 업종별 기준 주입</span></div>
+              <div class="pill-card"><strong>도구/API 사용</strong><span>조회, 계산, 문서 생성, 알림, DB 저장은 도구가 담당</span></div>
+              <div class="pill-card"><strong>검증 가능 출력</strong><span>JSON, 근거, 리스크, 다음 액션 형태로 반환</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <h3>구조 설명</h3>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 190px;">계층</th>
+            <th style="width: 250px;">역할</th>
+            <th>설명</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1단 사용자 인터페이스</td>
+            <td>입력 수집</td>
+            <td>사용자가 창업 아이템, 지역, 예산, 경험, 목표를 입력합니다. 채팅은 자연어 질문에 강하고, UI 폼은 정형 데이터 수집에 강합니다.</td>
+          </tr>
+          <tr>
+            <td>2단 오케스트레이터</td>
+            <td>총괄 판단과 라우팅</td>
+            <td>창업 단계와 유형을 분류하고 필요한 도메인 매니저를 선택합니다. 여러 에이전트 결과를 최종 답변으로 통합합니다.</td>
+          </tr>
+          <tr>
+            <td>3단 도메인 매니저</td>
+            <td>전문 영역 조율</td>
+            <td>금융, 상권, 법무, 재무 등 큰 업무 영역별로 서브에이전트 호출 순서와 플레이북을 결정합니다.</td>
+          </tr>
+          <tr>
+            <td>4단 서브에이전트</td>
+            <td>세부 기능 수행</td>
+            <td>하나의 명확한 업무를 수행합니다. 계산과 조회는 도구에 맡기고, 결과의 해석과 설명에 집중합니다.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="managers">
+      <h2>2. 도메인 매니저별 이름, 역할, 내용</h2>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 240px;">도메인 매니저</th>
+            <th style="width: 260px;">역할</th>
+            <th>내용</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>공통 운영 매니저</td><td>사용자 상태와 전체 진행 관리</td><td>온보딩, 세션 메모리, 문서관리, 실행 트래킹, 전문가 연결을 담당합니다. 모든 상담 흐름에서 기본으로 호출됩니다.</td></tr>
+          <tr><td>사업아이템·시장검증 매니저</td><td>아이템의 시장성·고객·경쟁 검증</td><td>문제 정의, 고객 페르소나, 시장조사, 경쟁 포지셔닝, MVP 범위, 비즈니스모델과 가격 구조를 검토합니다.</td></tr>
+          <tr><td>상권·부동산·입지 매니저</td><td>오프라인 입지와 부동산 리스크 분석</td><td>상권 데이터, 후보 점포, 임대료, 권리금, 경쟁밀도, 유동인구, 현장 방문 체크리스트를 다룹니다.</td></tr>
+          <tr><td>법무·인허가·컴플라이언스 매니저</td><td>법적 절차와 규제 점검</td><td>사업자등록, 법인설립, 계약서, 약관, 개인정보, 영업신고, 업종별 인허가 기준을 점검합니다.</td></tr>
+          <tr><td>금융·정책자금·투자 매니저</td><td>외부 자금 조달 가능성 판단</td><td>정부지원사업, 정책자금, 보증, R&D 과제, 지자체 지원, 투자자 매칭, 밸류에이션을 다룹니다.</td></tr>
+          <tr><td>재무·세무·손익 매니저</td><td>돈이 되는 구조인지 계산·해석</td><td>초기비용, 손익분기점, 현금흐름, 런웨이, 세무 일정, 회계·인증 가능성을 분석합니다.</td></tr>
+          <tr><td>인력·조직·노무 매니저</td><td>사람과 조직 운영 리스크 관리</td><td>조직설계, JD, 채용전략, 근로계약, 4대보험, 근로자성, 노무 컴플라이언스를 다룹니다.</td></tr>
+          <tr><td>마케팅·브랜드·GTM 매니저</td><td>시장 진입과 고객 확보 전략 수립</td><td>브랜드, 네이밍, 광고, 콘텐츠, SEO, CRM, 출시 전략, 채널 전략을 설계합니다.</td></tr>
+          <tr><td>운영·SOP·IT 매니저</td><td>실제 운영 체계 설계</td><td>SOP, 발주, 재고, 공급처, POS, 키오스크, 예약, CS, 리뷰관리 도구 조합을 제안합니다.</td></tr>
+          <tr><td>성장·스케일업·위기관리 매니저</td><td>창업 이후 성장과 위기 대응</td><td>KPI, 데이터 대시보드, 확장, 자동화, 2호점, 피벗, 철수, 위기 대응 로드맵을 다룹니다.</td></tr>
+          <tr><td>문서·리포트 생성 매니저</td><td>제출·검토용 문서 생성</td><td>사업계획서, 지원사업 신청서, IR 덱, 원페이지, 최종 리포트, 예상 Q&A를 생성합니다.</td></tr>
+          <tr><td>검증·출처·품질관리 매니저</td><td>답변 신뢰도와 오류 점검</td><td>출처, 최신성, 숫자 검산, 누락항목, 과도한 낙관 가정, 전문가 검토 필요 여부를 점검합니다.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="subagents">
+      <h2>3. 서브에이전트별 이름, 역할, 내용</h2>
+      <p>아래 58개 서브에이전트는 실제 구현 관리 단위입니다. 110개/133개 후보에 있던 세부 아이디어는 이 목록 안의 세부능력 또는 업종별 플레이북으로 흡수합니다.</p>
+
+      <div class="agent-group">
+        <h3>3.1 공통 운영 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>온보딩 진단 에이전트</td><td>창업 단계, 업종, 예산, 지역, 목표를 파악하고 필요한 도메인 매니저를 추천합니다.</td></tr>
+          <tr><td>회사 프로필·세션 메모리 에이전트</td><td>대표자, 아이템, 재무가정, 이전 답변, 제출 이력을 저장하고 다른 에이전트가 재사용하게 합니다.</td></tr>
+          <tr><td>문서관리·지식베이스 에이전트</td><td>업로드 문서와 생성 문서를 정리하고 근거 자료와 연결합니다.</td></tr>
+          <tr><td>실행 트래커 에이전트</td><td>체크리스트, 마감일, 할 일, 진행률을 관리합니다.</td></tr>
+          <tr><td>전문가 연결·에스컬레이션 에이전트</td><td>법무, 세무, 노무, 투자 조건 등 고위험 항목을 전문가 검토 대상으로 분류합니다.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="agent-group">
+        <h3>3.2 사업아이템·시장검증 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>문제 발굴 에이전트</td><td>고객이 겪는 문제와 창업 아이템의 해결 가치를 구조화합니다.</td></tr>
+          <tr><td>시장조사 에이전트</td><td>시장 규모, 트렌드, 수요 근거, 성장성을 조사합니다.</td></tr>
+          <tr><td>고객 공감·페르소나 에이전트</td><td>타깃 고객, 사용 맥락, 구매동기, 고객 여정을 정의합니다.</td></tr>
+          <tr><td>가설검증·실험설계 에이전트</td><td>인터뷰, 설문, 랜딩페이지, 팝업 테스트 등 검증 실험을 설계합니다.</td></tr>
+          <tr><td>경쟁·포지셔닝 에이전트</td><td>경쟁자, 대체재, 차별점, 가격대, 포지셔닝을 분석합니다.</td></tr>
+          <tr><td>MVP·제품범위 에이전트</td><td>최소 검증 범위와 우선 기능 또는 메뉴·상품 구성을 정의합니다.</td></tr>
+          <tr><td>비즈니스모델 에이전트</td><td>수익 구조, 고객군, 채널, 비용 구조를 정리합니다.</td></tr>
+          <tr><td>수익모델·가격 에이전트</td><td>가격, 객단가, 구독료, 마진, 패키지 구성을 설계합니다.</td></tr>
+          <tr><td>기술타당성·구현난이도 에이전트</td><td>SaaS, 앱, 키오스크, 자동화, 제조설비 등 기술 구현 난이도를 평가합니다.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="agent-group">
+        <h3>3.3 상권·부동산·입지 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>상권분석 에이전트</td><td>후보 지역의 수요, 경쟁, 접근성, 소비 패턴을 분석합니다.</td></tr>
+          <tr><td>입지·점포 평가 에이전트</td><td>점포 위치, 가시성, 접근성, 면적, 동선, 주차 등을 평가합니다.</td></tr>
+          <tr><td>임대료·권리금·계약조건 에이전트</td><td>임대료 적정성, 권리금, 계약기간, 원상복구 리스크를 점검합니다.</td></tr>
+          <tr><td>경쟁밀도·유동인구·고객권역 에이전트</td><td>반경별 경쟁 수, 유동인구, 배후수요, 고객권역을 해석합니다.</td></tr>
+          <tr><td>부동산 리스크·현장체크 에이전트</td><td>현장 방문 체크리스트와 계약 전 확인 질문을 생성합니다.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="agent-group">
+        <h3>3.4 법무·인허가·컴플라이언스 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>사업자등록·법인설립 에이전트</td><td>개인사업자와 법인 선택, 사업자등록, 등기, 기본 서류를 안내합니다.</td></tr>
+          <tr><td>정관·주주계약 에이전트</td><td>동업, 지분, 의결권, 투자 전후 주주관계 리스크를 점검합니다.</td></tr>
+          <tr><td>IP 체크 에이전트</td><td>상표, 특허, 디자인, 저작권 선행조사와 출원 우선순위를 안내합니다.</td></tr>
+          <tr><td>계약서 에이전트</td><td>임대차, 외주, 용역, NDA, 공급계약의 위험 조항을 점검합니다.</td></tr>
+          <tr><td>약관 에이전트</td><td>이용약관, 환불정책, 서비스 정책 초안과 리스크를 표시합니다.</td></tr>
+          <tr><td>개인정보·PIPA 가드 에이전트</td><td>개인정보 수집, 보관, 위탁, 동의, 처리방침을 점검합니다.</td></tr>
+          <tr><td>영업신고·인허가 체크 에이전트</td><td>업종별 영업신고, 허가, 교육, 시설 기준을 확인합니다.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="agent-group">
+        <h3>3.5 금융·정책자금·투자 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>정부지원사업 매칭 에이전트</td><td>K-Startup, BizInfo, 지자체 공고와 사용자 조건을 매칭합니다.</td></tr>
+          <tr><td>공고 모니터링·알림 에이전트</td><td>새 공고와 마감 임박 공고를 추적하고 알림을 생성합니다.</td></tr>
+          <tr><td>정책자금·보증 Advisor 에이전트</td><td>소상공인 정책자금, 보증, 융자 가능성을 평가합니다.</td></tr>
+          <tr><td>R&D Grant Navigator 에이전트</td><td>R&D 과제, TIPS, 기술개발 지원사업 적합성을 판단합니다.</td></tr>
+          <tr><td>Local Grant 에이전트</td><td>지자체와 지역 기반 지원사업 후보를 정리합니다.</td></tr>
+          <tr><td>투자자 매칭·피치 에이전트</td><td>VC, AC, 엔젤 후보와 피치 전략을 제안합니다.</td></tr>
+          <tr><td>밸류에이션·텀시트 에이전트</td><td>기업가치, 지분희석, 투자조건 리스크를 해석합니다.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="agent-group">
+        <h3>3.6 재무·세무·손익 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>초기비용 산정 에이전트</td><td>인테리어, 보증금, 장비, 재고, 개발비 등 초기비용을 구조화합니다.</td></tr>
+          <tr><td>손익분기점·BEP 에이전트</td><td>월 고정비, 변동비, 객단가, 마진 기준으로 BEP를 해석합니다.</td></tr>
+          <tr><td>현금흐름·런웨이 에이전트</td><td>자금 소진 시점과 월별 현금흐름 리스크를 분석합니다.</td></tr>
+          <tr><td>세무·회계·인증 일정 에이전트</td><td>부가세, 원천세, 법인세, 인증 가능성, 세무 캘린더를 관리합니다.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="agent-group">
+        <h3>3.7 인력·조직·노무 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>조직설계·JD 에이전트</td><td>초기 조직도, 역할, 직무기술서, 채용공고를 생성합니다.</td></tr>
+          <tr><td>채용전략·소싱 에이전트</td><td>채용 채널, 후보자 메시지, 면접 기준을 설계합니다.</td></tr>
+          <tr><td>근로계약·4대보험 에이전트</td><td>근로계약, 4대보험, 연차, 임금 항목을 점검합니다.</td></tr>
+          <tr><td>HR Compliance·근로자성 에이전트</td><td>프리랜서와 근로자성, 취업규칙, 노무 리스크를 점검합니다.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="agent-group">
+        <h3>3.8 마케팅·브랜드·GTM 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>GTM Strategy 에이전트</td><td>B2B/B2C별 시장진입 전략, 채널, 메시지, 출시 순서를 설계합니다.</td></tr>
+          <tr><td>Brand Identity 에이전트</td><td>네이밍, 톤앤매너, 브랜드 포지션, 상표 사전점검을 지원합니다.</td></tr>
+          <tr><td>Performance Marketing 에이전트</td><td>광고 캠페인, 예산, 키워드, 전환 목표를 설계합니다.</td></tr>
+          <tr><td>Content & SEO 에이전트</td><td>콘텐츠 캘린더, 상세페이지, 블로그, 검색 최적화를 설계합니다.</td></tr>
+          <tr><td>Growth & CRM 에이전트</td><td>퍼널, 재방문, 리뷰, 쿠폰, 알림톡, 이메일 전략을 설계합니다.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="agent-group">
+        <h3>3.9 운영·SOP·IT 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>운영 SOP·프로세스 에이전트</td><td>일일 운영 절차, 오픈/마감, 품질관리, 업무 흐름을 정리합니다.</td></tr>
+          <tr><td>발주·재고·공급처 에이전트</td><td>재고 기준, 발주 주기, 공급처 비교, 폐기율 관리를 설계합니다.</td></tr>
+          <tr><td>POS·키오스크·IT도구·CS 에이전트</td><td>POS, 예약, 주문, CS, 리뷰관리 도구 조합을 제안합니다.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="agent-group">
+        <h3>3.10 성장·스케일업·위기관리 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>KPI·성과관리 에이전트</td><td>북극성 지표, KPI 트리, 월간 점검 지표를 설계합니다.</td></tr>
+          <tr><td>데이터스택·대시보드 에이전트</td><td>매출, 고객, 마케팅, 운영 데이터를 대시보드 구조로 정리합니다.</td></tr>
+          <tr><td>성장확장·위기관리 에이전트</td><td>2호점, 글로벌, 자동화, 철수, 피벗, 위기 대응 로드맵을 제안합니다.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="agent-group">
+        <h3>3.11 문서·리포트 생성 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>사업계획서·지원사업 신청서 에이전트</td><td>지원사업 제출용 사업계획서와 항목별 답변 초안을 생성합니다.</td></tr>
+          <tr><td>IR Deck·Pitch 자료 에이전트</td><td>투자자용 피치덱 구조, 스토리라인, 예상 Q&A를 생성합니다.</td></tr>
+          <tr><td>최종 리포트·원페이지·Q&A 에이전트</td><td>상담 결과를 요약 리포트, 원페이지, 실행 질문으로 정리합니다.</td></tr>
+        </tbody></table>
+      </div>
+
+      <div class="agent-group">
+        <h3>3.12 검증·출처·품질관리 매니저 소속</h3>
+        <table><thead><tr><th>서브에이전트</th><th>역할과 내용</th></tr></thead><tbody>
+          <tr><td>출처검증·최신성 에이전트</td><td>법령, 공고, 정책자금, 세무 정보의 출처와 확인일을 점검합니다.</td></tr>
+          <tr><td>리스크 점수화 에이전트</td><td>법무, 세무, 자금, 시장, 운영 리스크를 낮음/보통/높음으로 평가합니다.</td></tr>
+          <tr><td>숫자검산·누락점검·반박검토 에이전트</td><td>계산 오류, 빠진 항목, 과도한 낙관 가정을 검토합니다.</td></tr>
+        </tbody></table>
+      </div>
+    </section>
+
+    <section id="interfaces">
+      <h2>4. 에이전트 간 인터페이스</h2>
+      <p>에이전트 간 통신은 자유 대화문보다 정해진 JSON 구조가 좋습니다. 그래야 결과 병합, 검증, 저장, UI 표시가 쉬워집니다.</p>
+
+      <div class="code-block">{
+  "request_id": "uuid",
+  "user_id": "user_001",
+  "project_id": "startup_001",
+  "business_type": "카페",
+  "stage": "오픈준비",
+  "region": "서울 마포구",
+  "budget": 50000000,
+  "active_playbooks": ["cafe", "offline_store", "low_budget"],
+  "task": {
+    "domain": "상권·부동산·입지",
+    "manager": "상권·부동산·입지 매니저",
+    "agent": "상권분석 에이전트",
+    "objective": "후보지 상권 리스크 분석"
+  },
+  "inputs": {
+    "location_candidates": ["홍대입구역", "망원역"],
+    "target_customer": "20~30대 직장인",
+    "expected_price": 4500
+  },
+  "outputs": {
+    "summary": "",
+    "findings": [],
+    "risks": [],
+    "next_actions": [],
+    "evidence": []
+  },
+  "confidence": {
+    "score": 0.0,
+    "reason": ""
+  }
+}</div>
+
+      <h3>인터페이스 설계 원칙</h3>
+      <table>
+        <thead><tr><th>항목</th><th>설명</th></tr></thead>
+        <tbody>
+          <tr><td>request_id</td><td>한 번의 사용자 요청과 에이전트 실행 흐름을 추적하는 고유 ID입니다.</td></tr>
+          <tr><td>project_id</td><td>사용자의 창업 프로젝트 단위 ID입니다. 같은 사용자가 여러 창업 아이템을 관리할 수 있게 합니다.</td></tr>
+          <tr><td>business_type</td><td>카페, 쇼핑몰, SaaS, 학원 등 업종별 모드를 선택하는 기준입니다.</td></tr>
+          <tr><td>active_playbooks</td><td>현재 요청에 적용할 업종별·상황별 플레이북 목록입니다.</td></tr>
+          <tr><td>task</td><td>어떤 도메인 매니저와 서브에이전트가 어떤 목표로 호출되었는지 기록합니다.</td></tr>
+          <tr><td>outputs</td><td>요약, 발견사항, 리스크, 다음 액션, 근거를 분리해서 반환합니다.</td></tr>
+          <tr><td>confidence</td><td>답변 신뢰도와 그 이유를 저장합니다. 법무·세무·금융 영역은 전문가 검토 여부도 함께 표시합니다.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="data-api">
+      <h2>5. 필요한 데이터와 API</h2>
+      <p>에이전트는 판단과 설명을 담당하고, 조회·계산·저장·전송은 도구/API/DB가 담당합니다.</p>
+      <table>
+        <thead>
+          <tr>
+            <th style="width: 190px;">영역</th>
+            <th>필요한 데이터/API</th>
+            <th style="width: 260px;">사용 주체</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>업종 분류</td><td>한국표준산업분류, 국세청 업종코드, 상권업종분류</td><td>오케스트레이터, 온보딩 진단</td></tr>
+          <tr><td>상권</td><td>소상공인 상권정보, 행정동, 업소 수, 업종 분포, 좌표</td><td>상권·부동산·입지 매니저</td></tr>
+          <tr><td>부동산</td><td>임대료, 권리금, 매물 정보, 지하철·학교·상권 거리</td><td>상권·부동산·입지 매니저</td></tr>
+          <tr><td>정책자금</td><td>K-Startup, 기업마당, 소상공인정책자금, 지자체 공고</td><td>금융·정책자금·투자 매니저</td></tr>
+          <tr><td>인허가</td><td>정부24, 지자체 인허가, 업종별 신고·허가 기준</td><td>법무·인허가·컴플라이언스 매니저</td></tr>
+          <tr><td>세무</td><td>국세청, 홈택스 기준, 세무 일정, 과세 유형</td><td>재무·세무·손익 매니저</td></tr>
+          <tr><td>금융 계산</td><td>BEP, 대출상환, 현금흐름, 초기비용 계산기</td><td>재무·세무·손익 매니저</td></tr>
+          <tr><td>문서</td><td>사업계획서 템플릿, IR 템플릿, 계약 체크리스트</td><td>문서·리포트 생성 매니저</td></tr>
+          <tr><td>알림</td><td>이메일, 문자, 카카오 알림톡, 앱 푸시</td><td>실행 트래커, 공고 모니터링</td></tr>
+          <tr><td>저장소</td><td>사용자 DB, 프로젝트 DB, 문서 DB, 에이전트 실행 로그</td><td>공통 운영 매니저</td></tr>
+        </tbody>
+      </table>
+
+      <div class="two-col">
+        <div class="note">
+          <strong>에이전트가 담당하는 것</strong>
+          <ul>
+            <li>판단, 해석, 설명</li>
+            <li>리스크와 우선순위 정리</li>
+            <li>사용자 상황에 맞춘 실행계획 생성</li>
+            <li>도구 결과를 바탕으로 한 의미 해석</li>
+          </ul>
+        </div>
+        <div class="note">
+          <strong>도구/API/DB가 담당하는 것</strong>
+          <ul>
+            <li>공공데이터와 정책자금 조회</li>
+            <li>BEP, 대출상환, 세무 일정 계산</li>
+            <li>문서 생성, 파일 저장, 알림 발송</li>
+            <li>사용자 상태와 실행 로그 저장</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

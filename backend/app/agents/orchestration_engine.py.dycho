@@ -1,0 +1,222 @@
+from uuid import uuid4
+
+from fastapi import HTTPException
+
+from app.agents.input_analyzer import analyze_input
+from app.agents.orchestrator import build_orchestration_plan_from_analysis
+from app.agents.runner import run_agent
+from app.schemas.agent_contract import AgentRunRequest, OrchestrateRequest
+from app.schemas.orchestration import (
+    OrchestrationRunLog,
+    OrchestrationRunRequest,
+    OrchestrationRunResponse,
+    OrchestrationRunStep,
+    StartupInputAnalysis,
+    StepExecutionStatus,
+)
+
+
+def run_orchestration(request: OrchestrationRunRequest) -> OrchestrationRunResponse:
+    run_id = f"run_{uuid4().hex[:12]}"
+    logs = [
+        OrchestrationRunLog(
+            source="input_analyzer",
+            message="사용자 입력 구조화 시작",
+            level="info",
+        )
+    ]
+    orchestrate_request = OrchestrateRequest(
+        project_id=request.project_id,
+        message=request.message,
+        context=request.context,
+    )
+    analysis = analyze_input(orchestrate_request)
+    logs.append(
+        OrchestrationRunLog(
+            source="input_analyzer",
+            message=f"입력 분석 완료: business_type={analysis.business_type}, stage={analysis.stage}, region={analysis.region or 'unknown'}",
+            level="success",
+        )
+    )
+    plan = build_orchestration_plan_from_analysis(orchestrate_request, analysis)
+    if plan.get("requires_input"):
+        message = str(plan.get("required_input_message", "추가 입력이 필요합니다."))
+        logs.append(
+            OrchestrationRunLog(
+                source="orchestrator",
+                message=message,
+                level="warning",
+            )
+        )
+        return OrchestrationRunResponse(
+            run_id=run_id,
+            project_id=request.project_id,
+            input_analysis=analysis,
+            plan=plan,
+            steps=[],
+            logs=logs,
+            final_summary=message,
+        )
+
+    logs.append(
+        OrchestrationRunLog(
+            source="orchestrator",
+            message=(
+                f"도메인 매니저 {len(plan['selected_manager_ids'])}개 선택, "
+                f"실행 후보 task {len(plan['tasks'])}개 생성 "
+                f"(selection={plan.get('manager_selection_source', 'unknown')})"
+            ),
+            level="success",
+        )
+    )
+    for note in plan.get("manager_selection_notes", [])[:3]:
+        logs.append(
+            OrchestrationRunLog(
+                source="manager_selector",
+                message=note,
+                level="info",
+            )
+        )
+
+    steps = _build_steps(plan)
+    if request.execute:
+        _execute_steps(request, analysis, steps, logs)
+    else:
+        logs.append(
+            OrchestrationRunLog(
+                source="engine",
+                message="execute=false 요청으로 실행 없이 계획만 반환",
+                level="warning",
+            )
+        )
+
+    return OrchestrationRunResponse(
+        run_id=run_id,
+        project_id=request.project_id,
+        input_analysis=analysis,
+        plan=plan,
+        steps=steps,
+        logs=logs,
+        final_summary=_build_final_summary(steps),
+    )
+
+
+def _build_steps(plan: dict) -> list[OrchestrationRunStep]:
+    steps = []
+    order = 1
+    for manager_plan in plan["manager_plans"]:
+        for subagent in manager_plan["selected_subagents"]:
+            implementation_status = subagent["implementation_status"]
+            execution_status: StepExecutionStatus = (
+                "planned"
+                if implementation_status == "implemented"
+                else "not_implemented"
+            )
+            steps.append(
+                OrchestrationRunStep(
+                    order=order,
+                    manager_id=manager_plan["manager_id"],
+                    agent_id=subagent["agent_id"],
+                    objective=subagent["objective"],
+                    reason=subagent.get("reason", ""),
+                    implementation_status=implementation_status,
+                    execution_status=execution_status,
+                )
+            )
+            order += 1
+    return steps
+
+
+def _execute_steps(
+    request: OrchestrationRunRequest,
+    analysis: StartupInputAnalysis,
+    steps: list[OrchestrationRunStep],
+    logs: list[OrchestrationRunLog],
+) -> None:
+    for step in steps:
+        if step.implementation_status != "implemented":
+            step.execution_status = "skipped"
+            logs.append(
+                OrchestrationRunLog(
+                    source=step.agent_id,
+                    message=f"구현 상태가 {step.implementation_status}이므로 실행을 건너뜀",
+                    level="warning",
+                )
+            )
+            continue
+
+        step.execution_status = "running"
+        logs.append(
+            OrchestrationRunLog(
+                source=step.agent_id,
+                message="서브에이전트 실행 시작",
+                level="info",
+            )
+        )
+        try:
+            result = run_agent(
+                AgentRunRequest(
+                    request_id=f"{step.order}_{step.agent_id}",
+                    project_id=request.project_id,
+                    business_type=analysis.business_type,
+                    stage=analysis.stage,
+                    region=analysis.region,
+                    budget=analysis.budget,
+                    active_playbooks=[]
+                    if analysis.business_type == "general"
+                    else [analysis.business_type],
+                    manager_id=step.manager_id,
+                    agent_id=step.agent_id,
+                    inputs=_build_agent_inputs(request, analysis, step),
+                )
+            )
+        except HTTPException as exc:
+            step.execution_status = "failed"
+            step.error = str(exc.detail)
+            logs.append(
+                OrchestrationRunLog(
+                    source=step.agent_id,
+                    message=f"실행 실패: {exc.detail}",
+                    level="error",
+                )
+            )
+            continue
+
+        step.result = result
+        step.execution_status = "completed"
+        logs.append(
+            OrchestrationRunLog(
+                source=step.agent_id,
+                message=f"실행 완료: {result.status}",
+                level="success",
+            )
+        )
+
+
+def _build_agent_inputs(
+    request: OrchestrationRunRequest,
+    analysis: StartupInputAnalysis,
+    step: OrchestrationRunStep,
+) -> dict:
+    inputs = {
+        **request.context,
+        "original_message": request.message,
+        "input_analysis": analysis.model_dump(),
+        "objective": step.objective,
+        "reason": step.reason,
+        "business_type": analysis.business_type,
+        "operation_type": analysis.operation_type,
+    }
+    inputs.setdefault("problem", request.message)
+    inputs.setdefault("target_customer", "초기 타깃 고객")
+    return inputs
+
+
+def _build_final_summary(steps: list[OrchestrationRunStep]) -> str:
+    completed = [step for step in steps if step.execution_status == "completed"]
+    skipped = [step for step in steps if step.execution_status == "skipped"]
+    failed = [step for step in steps if step.execution_status == "failed"]
+    return (
+        f"실행 완료 {len(completed)}개, 미구현/건너뜀 {len(skipped)}개, "
+        f"실패 {len(failed)}개입니다."
+    )

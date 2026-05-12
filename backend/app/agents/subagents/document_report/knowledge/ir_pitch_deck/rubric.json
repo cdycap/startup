@@ -1,0 +1,10 @@
+{
+  "rubric": [
+    {"id": "problem_solution_fit", "title": "문제-해결방안 연결성", "weight": 20, "required_keys": ["problem", "solution", "target_customer"], "guide": "누구의 어떤 문제를 어떤 제품/서비스로 해결하는지 한 문장으로 연결되어야 한다."},
+    {"id": "market_opportunity", "title": "시장 기회", "weight": 15, "required_keys": ["target_customer", "market_size"], "guide": "초기 시장과 확장 시장을 구분하고 시장 규모 또는 수요 근거가 있어야 한다."},
+    {"id": "traction_evidence", "title": "Traction과 검증", "weight": 20, "required_keys": ["traction"], "guide": "매출, 고객, 파일럿, 재방문, 유지율, 파트너십 등 투자자에게 보여줄 검증 성과가 필요하다."},
+    {"id": "business_model_gtm", "title": "비즈니스모델과 GTM", "weight": 15, "required_keys": ["business_model", "gtm_strategy"], "guide": "어떻게 돈을 벌고 어떤 채널로 성장할지 연결되어야 한다."},
+    {"id": "team_execution", "title": "팀 실행력", "weight": 10, "required_keys": ["team"], "guide": "이 팀이 왜 이 문제를 해결할 수 있는지 관련 경험과 실행 이력이 필요하다."},
+    {"id": "ask_use_milestone", "title": "투자 요청과 사용 계획", "weight": 20, "required_keys": ["investment_ask", "use_of_funds", "milestones"], "guide": "투자금, 사용처, 투자 후 달성할 마일스톤이 숫자로 이어져야 한다."}
+  ]
+}

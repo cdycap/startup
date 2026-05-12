@@ -1,0 +1,53 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_core_crm_fields",
+      "level": "high",
+      "trigger": "세그먼트, 퍼널 단계, CRM 채널, 리텐션 목표 중 하나 이상이 비어 있음",
+      "message": "핵심 CRM 입력이 부족하면 메시지가 고객 맥락과 맞지 않아 수신 거부와 피로도가 커질 수 있습니다.",
+      "recommended_action": "고객 세그먼트, 퍼널 단계, CRM 채널, 리텐션 목표를 먼저 확정합니다."
+    },
+    {
+      "id": "consent_status_missing",
+      "level": "high",
+      "trigger": "consent_status가 비어 있거나 미정임",
+      "message": "마케팅 수신 동의 상태가 불명확하면 알림톡, 문자, 이메일 발송에서 개인정보·PIPA 리스크가 생길 수 있습니다.",
+      "recommended_action": "수신 동의 문구, 수집 목적, 보관 기간, 수신 거부 방법을 법무/PIPA 검토로 넘깁니다."
+    },
+    {
+      "id": "personal_data_missing",
+      "level": "high",
+      "trigger": "personal_data_used가 비어 있음",
+      "message": "사용할 개인정보 항목이 정리되지 않으면 접근 권한, 보관 위치, 삭제 기준을 정하기 어렵습니다.",
+      "recommended_action": "연락처, 구매/방문 이력, 리뷰 여부, 쿠폰 사용 이력 등 사용할 항목을 명시합니다."
+    },
+    {
+      "id": "message_timing_missing",
+      "level": "medium",
+      "trigger": "message_timing이 비어 있음",
+      "message": "발송 시점이 없으면 고객 행동과 무관한 메시지가 되어 반응률이 낮아질 수 있습니다.",
+      "recommended_action": "방문 직후, 구매 후 D+1, 장바구니 이탈 3시간 후처럼 이벤트 기준 발송 시점을 정합니다."
+    },
+    {
+      "id": "coupon_dependency_risk",
+      "level": "medium",
+      "trigger": "coupon_offer는 있으나 성공 지표나 제한 조건이 부족함",
+      "message": "쿠폰만 반복하면 정상가 구매와 마진이 약해질 수 있습니다.",
+      "recommended_action": "쿠폰 대상, 사용 조건, 만료일, 반복 발송 제한, 성공 지표를 함께 둡니다."
+    },
+    {
+      "id": "measurement_missing",
+      "level": "medium",
+      "trigger": "success_metric이 비어 있음",
+      "message": "성과 지표가 없으면 CRM 발송이 재방문과 매출에 기여했는지 판단하기 어렵습니다.",
+      "recommended_action": "재방문율, 리뷰 작성률, 쿠폰 사용률, 상담 전환율 같은 지표를 정합니다."
+    },
+    {
+      "id": "unsubscribe_flow_missing",
+      "level": "medium",
+      "trigger": "unsubscribe_flow가 비어 있음",
+      "message": "수신 거부 흐름이 없으면 고객 불만과 컴플라이언스 리스크가 커질 수 있습니다.",
+      "recommended_action": "각 메시지 채널별 수신 거부 안내와 처리 방식을 정합니다."
+    }
+  ]
+}

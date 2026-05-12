@@ -1,0 +1,26 @@
+{
+  "checklists": [
+    {
+      "id": "pos_kiosk_cs_core_inputs",
+      "title": "POS·키오스크·CS 핵심 입력",
+      "items": [
+        {"key": "business_type", "label": "업종/창업아이템", "required": true},
+        {"key": "tools", "label": "검토 중인 도구", "required": true},
+        {"key": "order_flow", "label": "주문·예약·결제 흐름", "required": true},
+        {"key": "cs_channel", "label": "CS 채널", "required": true},
+        {"key": "refund_policy", "label": "환불·보상 기준", "required": true},
+        {"key": "customer_data", "label": "수집/조회 고객 데이터", "required": true},
+        {"key": "access_roles", "label": "접근 권한 역할", "required": true},
+        {"key": "pos_type", "label": "POS 유형", "required": false},
+        {"key": "kiosk_needed", "label": "키오스크 필요 여부", "required": false},
+        {"key": "reservation_tool", "label": "예약/주문 도구", "required": false},
+        {"key": "integration_checks", "label": "연동 점검 항목", "required": false},
+        {"key": "manual_fallback", "label": "연동 실패 시 수동 처리 기준", "required": false},
+        {"key": "cs_cases", "label": "주요 CS 케이스", "required": false},
+        {"key": "review_process", "label": "리뷰 관리 방식", "required": false},
+        {"key": "escalation_owner", "label": "상위 대응/승인 담당", "required": false},
+        {"key": "data_retention", "label": "데이터 보관/삭제 기준", "required": false}
+      ]
+    }
+  ]
+}

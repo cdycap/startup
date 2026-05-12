@@ -1,0 +1,39 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_core_content_fields",
+      "level": "high",
+      "trigger": "타깃 고객, 주제, 키워드, 채널, 전환 목표 중 필수 항목 누락",
+      "message": "콘텐츠·SEO 핵심 입력이 비어 있으면 검색 유입은 만들 수 있어도 누구를 어떤 행동으로 전환할지 불명확합니다.",
+      "recommended_action": "타깃 고객, 검색 의도, 핵심 키워드, 채널, CTA를 먼저 한 줄로 연결합니다."
+    },
+    {
+      "id": "conversion_goal_missing",
+      "level": "high",
+      "trigger": "conversion_goal 누락",
+      "message": "전환 목표가 없으면 콘텐츠 성과가 조회수·노출 중심으로 흐르고 매출/상담/예약으로 연결되기 어렵습니다.",
+      "recommended_action": "콘텐츠별 CTA를 상담, 예약, 구매, 저장, 데모 신청, 문의 중 하나로 명확히 정합니다."
+    },
+    {
+      "id": "proof_assets_missing",
+      "level": "medium",
+      "trigger": "proof_assets 누락",
+      "message": "후기, 사진, 사례, 데이터 같은 신뢰 근거가 없으면 콘텐츠 설득력이 약해질 수 있습니다.",
+      "recommended_action": "콘텐츠마다 사용할 사진, 리뷰, 사례, 비교표, 전후 자료, 고객 질문을 소재 자산으로 정리합니다."
+    },
+    {
+      "id": "calendar_owner_gap",
+      "level": "medium",
+      "trigger": "cadence 또는 owner 누락",
+      "message": "발행 주기와 담당자가 불명확하면 콘텐츠 캘린더가 일회성으로 끝날 수 있습니다.",
+      "recommended_action": "4주 캘린더에 발행일, 담당자, 소재 출처, 재활용 채널을 함께 적습니다."
+    },
+    {
+      "id": "measurement_gap",
+      "level": "medium",
+      "trigger": "measurement_event 또는 landing_url 누락",
+      "message": "측정 이벤트나 랜딩 연결 위치가 없으면 콘텐츠가 실제 전환에 기여했는지 확인하기 어렵습니다.",
+      "recommended_action": "콘텐츠별 클릭, 예약, 문의, 구매, 저장, 데모 신청 같은 측정 이벤트와 연결 URL을 정합니다."
+    }
+  ]
+}

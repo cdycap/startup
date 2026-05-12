@@ -1,0 +1,58 @@
+{
+  "pack_id": "people_labor_hr_compliance_classification_kr_mvp",
+  "version": "2026-05-11",
+  "description": "HR Compliance·근로자성 에이전트의 MVP 지식팩. 계약 명칭보다 실제 운영 방식 중심으로 근로자성 리스크를 점검하고, 프리랜서/외주 운영 정비 기준을 제공한다.",
+  "sources": [
+    {
+      "doc_id": "labor_standards_worker_definition",
+      "title": "근로기준법상 근로자 정의",
+      "domain": "people_labor",
+      "subagent": "people_labor_hr_compliance_classification",
+      "source_type": "official_law",
+      "authority_level": "official",
+      "jurisdiction": "KR",
+      "business_types": ["all"],
+      "tags": ["근로자", "임금", "근로제공", "근로기준법"],
+      "effective_date": "2026-01-01",
+      "last_verified_at": "2026-05-04",
+      "risk_level": "high",
+      "citation_required": true,
+      "expert_review_required": true,
+      "summary": "근로자성은 계약 명칭보다 임금을 목적으로 사업 또는 사업장에서 근로를 제공하는 실질 관계를 중심으로 검토해야 한다."
+    },
+    {
+      "doc_id": "worker_status_subordination_factors",
+      "title": "근로자성 실질 판단 요소",
+      "domain": "people_labor",
+      "subagent": "people_labor_hr_compliance_classification",
+      "source_type": "official_guideline",
+      "authority_level": "official",
+      "jurisdiction": "KR",
+      "business_types": ["all"],
+      "tags": ["근로자성", "종속성", "지휘감독", "시간장소통제", "대체가능성"],
+      "effective_date": "2026-01-01",
+      "last_verified_at": "2026-05-04",
+      "risk_level": "high",
+      "citation_required": true,
+      "expert_review_required": true,
+      "summary": "계약 형식보다 실제 업무 수행에서 시간·장소 통제, 지휘감독, 전속성, 보수 성격, 대체 가능성, 장비·비용 부담 등을 종합적으로 본다."
+    },
+    {
+      "doc_id": "freelancer_operation_guardrail",
+      "title": "프리랜서·외주 운영 정비 기준",
+      "domain": "people_labor",
+      "subagent": "people_labor_hr_compliance_classification",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal_standard",
+      "jurisdiction": "KR",
+      "business_types": ["all"],
+      "tags": ["프리랜서", "외주", "용역", "성과물", "검수", "운영정비"],
+      "effective_date": "2026-05-11",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": true,
+      "summary": "프리랜서·외주 계약을 유지하려면 근무 과정 통제보다 산출물, 납기, 검수 기준, 비용 부담, 대체 가능성, 복수 고객 여부를 문서화해야 한다."
+    }
+  ]
+}

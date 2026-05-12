@@ -1,0 +1,88 @@
+{
+  "checklists": [
+    {
+      "id": "performance_campaign_core_inputs",
+      "title": "퍼포먼스 캠페인 핵심 입력",
+      "items": [
+        {
+          "key": "business_type",
+          "label": "업종/창업아이템",
+          "required": true,
+          "reason": "업종별 구매 주기와 전환 행동이 다르다."
+        },
+        {
+          "key": "target_customer",
+          "label": "타깃 고객",
+          "required": true,
+          "reason": "광고 타깃과 메시지 가설의 기준이 된다."
+        },
+        {
+          "key": "channel",
+          "label": "광고 채널",
+          "required": true,
+          "reason": "검색, SNS, 로컬, B2B 채널별 이벤트와 랜딩 구조가 다르다."
+        },
+        {
+          "key": "conversion_goal",
+          "label": "전환 목표",
+          "required": true,
+          "reason": "클릭 이후 사용자가 해야 할 행동을 정의한다."
+        },
+        {
+          "key": "monthly_ad_budget",
+          "label": "월 광고 예산",
+          "required": true,
+          "reason": "학습비, 확장비, 예비비, 일 예산 상한을 나누기 위해 필요하다."
+        }
+      ]
+    },
+    {
+      "id": "performance_campaign_validation_inputs",
+      "title": "광고 성과 검증 입력",
+      "items": [
+        {
+          "key": "target_cac",
+          "label": "목표 CAC",
+          "required": false,
+          "reason": "성과 판정과 중단 기준을 정한다."
+        },
+        {
+          "key": "average_order_value",
+          "label": "객단가/계약금액",
+          "required": false,
+          "reason": "허용 CAC와 손익 가능성을 검토한다."
+        },
+        {
+          "key": "gross_margin_rate",
+          "label": "마진율",
+          "required": false,
+          "reason": "광고비가 감당 가능한지 판단한다."
+        },
+        {
+          "key": "landing_page_status",
+          "label": "랜딩페이지 준비 상태",
+          "required": false,
+          "reason": "광고 클릭 이후 전환 품질을 좌우한다."
+        },
+        {
+          "key": "tracking_events",
+          "label": "전환/품질 이벤트",
+          "required": false,
+          "reason": "CAC와 리드 품질을 해석한다."
+        },
+        {
+          "key": "experiment_duration_days",
+          "label": "실험 기간",
+          "required": false,
+          "reason": "예산 소진 속도와 판정 시점을 정한다."
+        },
+        {
+          "key": "stop_loss_rule",
+          "label": "중단/수정 기준",
+          "required": false,
+          "reason": "광고비 낭비를 막는다."
+        }
+      ]
+    }
+  ]
+}

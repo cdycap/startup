@@ -1,0 +1,39 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_core_recruiting_fields",
+      "level": "high",
+      "trigger": "역할, 근무 형태, 필수 역량, 일정, 보상 중 필수 항목 누락",
+      "message": "채용 핵심 조건이 비어 있으면 공고 반응은 있어도 지원자 기대와 실제 업무가 어긋날 수 있습니다.",
+      "recommended_action": "역할, 근무 형태, 필수 역량, 근무 일정, 보상 범위를 공고 전에 조건표로 확정합니다."
+    },
+    {
+      "id": "compensation_missing_or_unclear",
+      "level": "high",
+      "trigger": "compensation_range 누락 또는 미정",
+      "message": "보상 범위가 불명확하면 지원자 품질이 낮아지고 최종 협상에서 이탈이 생길 수 있습니다.",
+      "recommended_action": "시급, 월급, 건당 단가, 수습 기간, 인센티브 여부를 공고와 면접 기준에 같은 표현으로 반영합니다."
+    },
+    {
+      "id": "schedule_missing",
+      "level": "medium",
+      "trigger": "schedule 누락",
+      "message": "근무 시간과 투입 요일이 불명확하면 피크타임 공백이나 잦은 교체가 생길 수 있습니다.",
+      "recommended_action": "필수 투입 시간, 협의 가능 시간, 휴무·대체 기준을 공고 전에 정합니다."
+    },
+    {
+      "id": "evaluation_missing",
+      "level": "medium",
+      "trigger": "evaluation_criteria 또는 trial_task 누락",
+      "message": "평가 기준과 실무 검증이 없으면 포트폴리오나 면접 인상만으로 채용하게 될 수 있습니다.",
+      "recommended_action": "지원서 확인 기준, 면접 질문, 30~60분 실무 과제 또는 롤플레이를 역할별로 정합니다."
+    },
+    {
+      "id": "contract_handoff_missing",
+      "level": "medium",
+      "trigger": "contract_review_needed 누락",
+      "message": "채용 조건이 정해진 뒤 계약·4대보험·근로자성 검토로 넘기지 않으면 노무 리스크가 남을 수 있습니다.",
+      "recommended_action": "공고 전후로 근로계약·4대보험 또는 프리랜서/외주 계약 검토가 필요한지 표시합니다."
+    }
+  ]
+}

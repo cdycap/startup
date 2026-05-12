@@ -1,0 +1,41 @@
+{
+  // 사용자 질문을 입력 분석 LLM 또는 fallback 규칙이 구조화한 결과입니다.
+  // 창업종목(business_type)과 지역(region)은 현재 채팅 흐름의 필수 입력입니다.
+  "business_type": "cafe",
+
+  // 창업 단계입니다. idea, pre_open, operation, growth 중 하나를 사용합니다.
+  "stage": "idea",
+
+  // 창업 예정 지역입니다. 없으면 사용자에게 구체적으로 다시 물어봅니다.
+  "region": "서울 마포구",
+
+  // 예산입니다. 사용자가 말하지 않았으면 null로 둡니다.
+  "budget": null,
+
+  // 운영 방식입니다. 예: takeout, offline_store, online
+  "operation_type": "takeout",
+
+  // 사용자의 현재 목표입니다. 예: validation, finance_check, location_check
+  "goal": "validation",
+
+  // 채용, 정책자금, 저예산, 전문가 검토 같은 제약 조건입니다.
+  "constraints": [],
+
+  // 필드별 추출 신뢰도입니다.
+  "confidence": {
+    "business_type": 0.9,
+    "stage": 0.8,
+    "region": 0.9,
+    "operation_type": 0.8
+  },
+
+  // 추가로 사용자에게 물어봐야 하는 항목입니다.
+  // business_type 또는 region이 들어오면 오케스트레이션 실행 전에 되묻습니다.
+  "missing_fields": ["budget"],
+
+  // 입력 분석 출처입니다. context, fallback, llm, llm_fallback 중 하나를 사용합니다.
+  "source": "llm",
+
+  // 입력 분석 과정에서 남긴 설명입니다.
+  "notes": ["사용자 질문에서 카페 창업 검증 의도를 추출했습니다."]
+}

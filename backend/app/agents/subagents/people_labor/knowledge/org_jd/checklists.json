@@ -1,0 +1,21 @@
+{
+  "checklists": [
+    {
+      "id": "org_jd_core_inputs",
+      "title": "조직설계·JD 핵심 입력",
+      "items": [
+        {"key": "business_type", "label": "업종/창업아이템", "required": true},
+        {"key": "stage", "label": "창업 단계", "required": true},
+        {"key": "operation_type", "label": "운영 방식", "required": true},
+        {"key": "founder_role", "label": "대표가 직접 맡을 업무", "required": true},
+        {"key": "core_work", "label": "핵심 업무/반복 업무", "required": false},
+        {"key": "opening_hours", "label": "영업/운영 시간", "required": false},
+        {"key": "team_size", "label": "현재 팀원 수", "required": false},
+        {"key": "monthly_people_budget", "label": "월 인건비 예산", "required": false},
+        {"key": "planned_roles", "label": "검토 중인 역할", "required": false},
+        {"key": "role_authority", "label": "역할별 권한/의사결정 기준", "required": false},
+        {"key": "performance_criteria", "label": "역할별 성과 기준", "required": false}
+      ]
+    }
+  ]
+}

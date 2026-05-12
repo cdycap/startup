@@ -1,0 +1,30 @@
+from app.agents.subagent_routing_profiles.types import SubagentRoutingProfile
+
+
+PROFILE_OVERRIDES: dict[str, SubagentRoutingProfile] = {
+    "people_labor_org_jd": {
+        "routing_order": 10,
+        "keywords": ["조직", "역할", "JD", "직무", "인력계획"],
+        "goals": ["hiring", "setup"],
+        "constraints": ["hiring"],
+    },
+    "people_labor_recruiting_sourcing": {
+        "routing_order": 20,
+        "keywords": ["채용", "구인", "소싱", "면접", "인재"],
+        "goals": ["hiring"],
+        "constraints": ["hiring"],
+    },
+    "people_labor_contract_insurance": {
+        "routing_order": 30,
+        "keywords": ["근로계약", "4대보험", "급여", "노무", "알바"],
+        "constraints": ["hiring"],
+        "risk_level": "high",
+        "base_required": True,
+    },
+    "people_labor_hr_compliance_classification": {
+        "routing_order": 40,
+        "keywords": ["근로자성", "프리랜서", "노무", "분류", "컴플라이언스"],
+        "constraints": ["hiring", "expert_review"],
+        "risk_level": "high",
+    },
+}

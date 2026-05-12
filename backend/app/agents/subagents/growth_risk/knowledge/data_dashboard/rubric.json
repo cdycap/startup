@@ -1,0 +1,36 @@
+{
+  "rubric_id": "data_dashboard_readiness_v1",
+  "version": "2026-05-11",
+  "criteria": [
+    {
+      "key": "source_readiness",
+      "label": "데이터 소스 준비도",
+      "max_score": 25,
+      "required_keys": ["data_sources", "tracking_tool"]
+    },
+    {
+      "key": "metric_definition_readiness",
+      "label": "지표 정의 준비도",
+      "max_score": 20,
+      "required_keys": ["metric_definitions", "has_customer_events", "has_revenue_data"]
+    },
+    {
+      "key": "ownership_readiness",
+      "label": "담당자·운영 책임 준비도",
+      "max_score": 20,
+      "required_keys": ["dashboard_owner", "review_cadence"]
+    },
+    {
+      "key": "dashboard_implementation_readiness",
+      "label": "대시보드 구현 준비도",
+      "max_score": 20,
+      "required_keys": ["dashboard_tool", "refresh_cadence"]
+    },
+    {
+      "key": "actionability_readiness",
+      "label": "액션·이상신호 연결 준비도",
+      "max_score": 15,
+      "required_keys": ["alert_rules"]
+    }
+  ]
+}

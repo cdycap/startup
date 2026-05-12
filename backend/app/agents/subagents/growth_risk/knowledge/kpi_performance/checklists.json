@@ -1,0 +1,20 @@
+{
+  "checklists": [
+    {
+      "id": "kpi_core_inputs",
+      "title": "KPI·성과관리 핵심 입력",
+      "items": [
+        {"key": "business_type", "label": "업종/창업아이템", "required": true},
+        {"key": "strategic_goal", "label": "성장 목표", "required": true},
+        {"key": "north_star_metric", "label": "북극성 지표", "required": true},
+        {"key": "target_period", "label": "목표 기간/점검 주기", "required": true},
+        {"key": "baseline_metrics", "label": "현재 기준값", "required": false},
+        {"key": "target_metrics", "label": "목표값", "required": false},
+        {"key": "metric_owner", "label": "지표 담당자", "required": false},
+        {"key": "data_sources", "label": "데이터 출처", "required": false},
+        {"key": "review_cadence", "label": "리뷰 주기", "required": false},
+        {"key": "growth_experiments", "label": "다음 성장 실험", "required": false}
+      ]
+    }
+  ]
+}

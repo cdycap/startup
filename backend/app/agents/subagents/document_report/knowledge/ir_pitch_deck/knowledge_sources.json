@@ -1,0 +1,48 @@
+{
+  "pack_id": "document_report_ir_pitch_deck_mvp",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "ir_core_storyline_framework",
+      "title": "IR 핵심 스토리라인 기준",
+      "domain": "document_report",
+      "subagent": "document_report_ir_pitch_deck",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "tags": ["IR", "pitch", "storyline", "problem", "solution", "traction"],
+      "summary": "투자자용 피치 자료는 문제, 해결방안, 시장, 제품, traction, 비즈니스모델, GTM, 팀, 투자 요청이 하나의 성장 논리로 연결되어야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "ir_numeric_claim_guardrail",
+      "title": "IR 숫자 주장 검증 기준",
+      "domain": "document_report",
+      "subagent": "document_report_ir_pitch_deck",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "tags": ["market_size", "traction", "financials", "investment_ask", "use_of_funds"],
+      "summary": "시장 규모, 매출 전망, 성장률, 투자 요청 금액, 자금 사용 계획은 근거와 산식이 없으면 투자자 Q&A에서 방어하기 어렵다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": true,
+      "expert_review_required": true
+    },
+    {
+      "doc_id": "ir_investor_qa_readiness",
+      "title": "투자자 Q&A 대비 기준",
+      "domain": "document_report",
+      "subagent": "document_report_ir_pitch_deck",
+      "source_type": "internal_checklist",
+      "authority_level": "internal",
+      "tags": ["Q&A", "risk", "competition", "unit_economics", "team"],
+      "summary": "IR Deck은 슬라이드뿐 아니라 경쟁우위, 단위경제성, 고객획득, 팀 실행력, 리스크 대응에 대한 Q&A 방어 논리를 함께 준비해야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    }
+  ]
+}

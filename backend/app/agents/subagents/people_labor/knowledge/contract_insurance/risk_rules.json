@@ -1,0 +1,32 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_required_contract_terms",
+      "level": "high",
+      "trigger": "필수 계약 항목 중 하나 이상 미입력",
+      "message": "근로계약 필수 항목이 비어 있으면 공고, 계약서, 급여 처리 기준이 서로 달라질 수 있다.",
+      "recommended_action": "근로조건표를 먼저 완성한 뒤 계약서와 채용공고 문구를 같은 기준으로 맞춘다."
+    },
+    {
+      "id": "wage_or_hours_unknown",
+      "level": "high",
+      "trigger": "임금 또는 근로시간 미입력",
+      "message": "임금과 근로시간이 없으면 최저임금, 주휴수당, 휴게시간, 4대보험 검토가 불완전하다.",
+      "recommended_action": "시급/월급, 주 소정근로시간, 1일 근로시간, 휴게시간을 먼저 확정한다."
+    },
+    {
+      "id": "freelancer_worker_status_overlap",
+      "level": "high",
+      "trigger": "프리랜서/외주 계약인데 고정근무, 지휘감독, 회사 장비 사용 가능성 있음",
+      "message": "계약 명칭이 프리랜서라도 실제 운영 방식이 종속적이면 근로자성 리스크가 생길 수 있다.",
+      "recommended_action": "근로자성 분류 에이전트로 지휘감독, 대체 가능성, 전속성, 장비 사용 여부를 점검한다."
+    },
+    {
+      "id": "expert_review_required",
+      "level": "high",
+      "trigger": "법령/보험 적용 최종 판단 필요",
+      "message": "노무·보험 적용은 개별 사실관계와 최신 기준에 따라 달라질 수 있다.",
+      "recommended_action": "계약 전 노무사, 4대사회보험 정보연계센터, 각 공단 확인을 거친다."
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "year": 2026,
+  "checked_at": "2026-05-04",
+  "minimum_wage": {
+    "hourly": 10320,
+    "full_time_monthly_hours": 209,
+    "monthly_equivalent": 2156880
+  },
+  "weekly_holiday": {
+    "weekly_hours_threshold": 15,
+    "review_message": "주 소정근로시간이 15시간 이상이면 개근 등 요건 충족 시 주휴수당 검토가 필요합니다.",
+    "below_threshold_message": "주 소정근로시간이 15시간 미만으로 입력되어 주휴수당 적용 가능성은 낮지만, 실제 근무 증가나 계속근로 여부를 확인해야 합니다."
+  },
+  "break_time": [
+    {
+      "daily_hours_min": 8,
+      "required_minutes": 60,
+      "message": "1일 근로시간이 8시간 이상이면 최소 1시간 이상의 휴게시간 검토가 필요합니다."
+    },
+    {
+      "daily_hours_min": 4,
+      "required_minutes": 30,
+      "message": "1일 근로시간이 4시간 이상이면 최소 30분 이상의 휴게시간 검토가 필요합니다."
+    }
+  ],
+  "social_insurance": {
+    "regular_weekly_hours_threshold": 15,
+    "summary": "4대보험은 국민연금, 건강보험, 고용보험, 산재보험을 함께 검토합니다.",
+    "employer_message": "근로자를 1명이라도 사용하는 사업장은 원칙적으로 사회보험 신고 대상 여부를 확인해야 합니다.",
+    "likely_regular_worker_message": "주 15시간 이상으로 입력되어 국민연금·건강보험·고용보험 적용 가능성이 높습니다. 실제 월 소정근로시간, 계약기간, 연령, 일용직 여부를 함께 확인해야 합니다.",
+    "short_time_worker_message": "주 15시간 미만으로 입력되어 일부 보험에서 단시간 예외 가능성이 있습니다. 다만 3개월 이상 계속근로, 일용근로, 실제 근무 증가가 있으면 적용 여부가 달라질 수 있습니다.",
+    "unknown_hours_message": "주 소정근로시간이 없어 4대보험 적용 가능성을 분류하기 어렵습니다.",
+    "day_worker_message": "일용근로자 여부가 입력되어 고용보험·산재보험 신고 기준을 별도로 확인해야 합니다.",
+    "industrial_accident_message": "산재보험은 단시간 여부와 별개로 업무상 재해 리스크 관점에서 반드시 확인합니다.",
+    "final_check_message": "최종 적용 여부와 신고기한은 4대사회보험 정보연계센터 또는 노무 전문가에게 확인합니다."
+  },
+  "contract_items_message": "근로계약서에는 임금, 소정근로시간, 휴게시간, 근무일/휴일, 연차·유급휴가, 업무내용, 근무장소를 서면으로 명확히 적고 교부해야 합니다.",
+  "fetch": {
+    "timeout_seconds": 8,
+    "snippet_limit": 1800
+  },
+  "sources": [
+    {
+      "id": "ev_moel_labor_contract",
+      "name": "고용노동부 근로계약서 안내",
+      "source_name": "고용노동부",
+      "url": "https://www.moel.go.kr/mainpop2.do",
+      "keywords": ["근로계약서", "휴게시간", "주휴일", "임금"],
+      "note": "근로계약서는 임금, 근로시간 등 핵심 근로조건을 명확히 하고 서면 작성·교부가 필요합니다."
+    },
+    {
+      "id": "ev_minimum_wage_2026",
+      "name": "2026년 최저임금 고시",
+      "source_name": "최저임금위원회",
+      "url": "https://www.minimumwage.go.kr/customer/notice/view.do?bultnId=4657",
+      "keywords": ["10,320", "최저임금", "2,156,880", "시간급"],
+      "note": "2026년 적용 최저임금은 시간급 10,320원, 월 환산액은 2,156,880원입니다."
+    },
+    {
+      "id": "ev_easylaw_social_insurance",
+      "name": "찾기쉬운 생활법령정보 4대 사회보험",
+      "source_name": "찾기쉬운 생활법령정보",
+      "url": "https://www.easylaw.go.kr/CSP/CnpClsMainBtr.laf?ccfNo=3&cciNo=4&cnpClsNo=1&csmSeq=632",
+      "keywords": ["4대 사회보험", "국민연금", "건강보험", "고용보험", "산재보험"],
+      "note": "근로자를 사용하는 경우 4대 사회보험 가입 의무와 보험별 적용 기준 확인이 필요합니다."
+    },
+    {
+      "id": "ev_4insure",
+      "name": "4대사회보험 정보연계센터",
+      "source_name": "4대사회보험 정보연계센터",
+      "url": "https://www.4insure.or.kr",
+      "keywords": ["4대사회보험", "국민연금", "건강보험", "고용보험"],
+      "note": "4대보험 적용 여부, 신고 절차, 사업장·가입자 신고는 공단 확인이 필요합니다."
+    }
+  ]
+}

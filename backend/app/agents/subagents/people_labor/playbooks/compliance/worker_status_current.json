@@ -1,0 +1,159 @@
+{
+  "year": 2026,
+  "checked_at": "2026-05-04",
+  "fetch": {
+    "timeout_seconds": 8,
+    "snippet_limit": 1800
+  },
+  "level_thresholds": {
+    "high": 7,
+    "medium": 3
+  },
+  "contract_reality_message": "근로자성은 계약 명칭보다 실제 근로제공 관계가 종속적인지에 따라 종합 검토해야 합니다.",
+  "recommendations": {
+    "high": "근로자성 리스크가 높습니다. 프리랜서/외주 계약을 유지하려면 시간·장소·업무방식 통제를 줄이고 산출물, 납기, 검수 기준 중심으로 재설계해야 합니다. 실제로 지휘감독과 고정 근무가 필요하다면 근로계약 전환과 임금·4대보험 검토가 필요합니다.",
+    "medium": "근로자성 리스크가 중간 수준입니다. 계약서 문구와 실제 운영 방식이 일치하는지 확인하고, 지휘감독·근무시간·장소 통제 항목을 줄일 수 있는지 검토합니다.",
+    "low": "현재 입력만으로는 근로자성 리스크가 낮게 보입니다. 다만 실제 운영 중 고정근무, 상시 지시, 전속성이 생기면 리스크가 높아질 수 있으므로 증빙을 유지합니다."
+  },
+  "worker_like_signals": [
+    {
+      "field": "fixed_schedule",
+      "equals": true,
+      "label": "고정 근무시간",
+      "detail": "출퇴근 시간이나 근무 요일이 정해져 있어 시간 구속성이 있습니다.",
+      "weight": 2
+    },
+    {
+      "field": "work_location_controlled",
+      "equals": true,
+      "label": "근무장소 통제",
+      "detail": "회사나 사업주가 근무 장소를 지정하는 것으로 입력되었습니다.",
+      "weight": 2
+    },
+    {
+      "field": "uses_company_tools",
+      "equals": true,
+      "label": "회사 장비·계정 사용",
+      "detail": "회사 장비, 계정, 시스템을 사용해 독립사업자성이 약해질 수 있습니다.",
+      "weight": 1
+    },
+    {
+      "field": "can_substitute",
+      "equals": false,
+      "label": "대체 수행 불가",
+      "detail": "본인이 아닌 제3자가 대신 수행하기 어렵다고 입력되었습니다.",
+      "weight": 2
+    },
+    {
+      "field": "exclusive_relationship",
+      "equals": true,
+      "label": "전속성",
+      "detail": "다른 고객이나 회사 일을 병행하기 어려운 관계로 보입니다.",
+      "weight": 2
+    },
+    {
+      "field": "payment_type",
+      "contains_any": ["monthly", "fixed", "hourly", "salary", "월급", "고정", "시급"],
+      "label": "고정 보수",
+      "detail": "성과물 단위보다 월급·시급·고정급에 가까운 보수 방식입니다.",
+      "weight": 2
+    },
+    {
+      "field": "supervision_level",
+      "contains_any": ["high", "높음", "강함", "상시"],
+      "label": "강한 지휘·감독",
+      "detail": "업무 수행 방식에 대한 지시와 감독이 강한 것으로 입력되었습니다.",
+      "weight": 3
+    },
+    {
+      "field": "work_result_based",
+      "equals": false,
+      "label": "과정 중심 관리",
+      "detail": "산출물보다 근무 과정이나 수행 방식이 관리되는 구조로 보입니다.",
+      "weight": 1
+    },
+    {
+      "field": "company_rules_apply",
+      "equals": true,
+      "label": "사내 규정 적용",
+      "detail": "취업규칙, 복무규정, 내부 승인 절차가 적용될 가능성이 있습니다.",
+      "weight": 2
+    },
+    {
+      "field": "regular_reporting",
+      "equals": true,
+      "label": "정기 보고 의무",
+      "detail": "일일/주간 보고 등 지속적인 업무 관리 신호가 있습니다.",
+      "weight": 1
+    }
+  ],
+  "independence_signals": [
+    {
+      "field": "work_result_based",
+      "equals": true,
+      "label": "성과물 중심 계약",
+      "detail": "업무 과정이 아니라 산출물, 납기, 검수 기준 중심으로 계약할 수 있습니다.",
+      "weight": 2
+    },
+    {
+      "field": "can_substitute",
+      "equals": true,
+      "label": "대체 수행 가능",
+      "detail": "본인 외 인력이 대신 수행할 수 있어 독립사업자성 신호가 있습니다.",
+      "weight": 2
+    },
+    {
+      "field": "has_multiple_clients",
+      "equals": true,
+      "label": "복수 고객 보유",
+      "detail": "특정 회사에 전속되지 않고 여러 거래처를 보유한 것으로 보입니다.",
+      "weight": 2
+    },
+    {
+      "field": "uses_own_tools",
+      "equals": true,
+      "label": "본인 장비 사용",
+      "detail": "본인 장비와 계정으로 업무를 수행하는 신호가 있습니다.",
+      "weight": 1
+    },
+    {
+      "field": "uses_own_business_name",
+      "equals": true,
+      "label": "사업자 명의 사용",
+      "detail": "개인/법인 사업자 명의로 거래하는 독립사업자성 신호가 있습니다.",
+      "weight": 1
+    },
+    {
+      "field": "sets_own_price",
+      "equals": true,
+      "label": "가격 결정권",
+      "detail": "보수나 단가를 스스로 제안·협상하는 구조입니다.",
+      "weight": 1
+    },
+    {
+      "field": "bears_profit_loss",
+      "equals": true,
+      "label": "손익 부담",
+      "detail": "업무 수행 과정에서 비용과 손익 위험을 스스로 부담하는 신호가 있습니다.",
+      "weight": 2
+    }
+  ],
+  "sources": [
+    {
+      "id": "ev_labor_standards_worker_definition",
+      "name": "근로기준법 근로자 정의",
+      "source_name": "국가법령정보센터",
+      "url": "https://www.law.go.kr/법령/근로기준법/제2조",
+      "keywords": ["근로자", "임금", "사업", "근로를 제공"],
+      "note": "근로기준법상 근로자 정의는 임금을 목적으로 사업 또는 사업장에서 근로를 제공하는 사람입니다."
+    },
+    {
+      "id": "ev_easylaw_worker_status",
+      "name": "찾기쉬운 생활법령정보 근로자성 확인",
+      "source_name": "찾기쉬운 생활법령정보",
+      "url": "https://www.easylaw.go.kr/CSP/CnpClsMainBtr.laf?ccfNo=3&cciNo=1&cnpClsNo=1&csmSeq=999&menuType=onhunqna&popMenu=ov",
+      "keywords": ["근로자성", "계약의 형식", "종속적인 관계", "대법원"],
+      "note": "근로자성은 계약 형식보다 실제 근로제공 관계의 실질을 기준으로 검토해야 합니다."
+    }
+  ]
+}

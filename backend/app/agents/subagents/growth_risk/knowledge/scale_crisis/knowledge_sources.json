@@ -1,0 +1,48 @@
+{
+  "pack_id": "growth_risk_scale_crisis_v1",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "scale_readiness_framework",
+      "domain": "growth_risk",
+      "subagent": "growth_risk_scale_crisis",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "title": "확장 준비도 판단 기준",
+      "summary": "확장은 반복 가능한 수요, 운영 품질, 단위경제성, 담당자, 현금흐름, 파일럿 성공·중단 기준이 갖춰진 뒤 진행한다.",
+      "tags": ["확장", "스케일업", "파일럿", "단위경제성"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "crisis_signal_triage_framework",
+      "domain": "growth_risk",
+      "subagent": "growth_risk_scale_crisis",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "title": "위기 신호 triage 기준",
+      "summary": "런웨이 부족, 매출 급락, 이탈 증가, CS·품질 악화, 공급 차질, 핵심 인력 공백은 확장보다 안정화와 전문가 검토를 우선한다.",
+      "tags": ["위기관리", "런웨이", "매출하락", "이탈", "안정화"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": true
+    },
+    {
+      "doc_id": "pivot_exit_decision_standard",
+      "domain": "growth_risk",
+      "subagent": "growth_risk_scale_crisis",
+      "source_type": "internal_decision_rule",
+      "authority_level": "internal",
+      "title": "피벗·철수 의사결정 기준",
+      "summary": "파일럿은 성공 기준과 철수 기준을 동시에 정하고, 기준 미달 시 비용 통제, 피벗, 철수, 자금 계획을 비교한다.",
+      "tags": ["피벗", "철수", "중단기준", "의사결정"],
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    }
+  ]
+}

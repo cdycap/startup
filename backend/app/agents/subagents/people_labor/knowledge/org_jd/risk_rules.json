@@ -1,0 +1,39 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_core_org_fields",
+      "level": "high",
+      "trigger": "업종, 단계, 운영 방식, 대표 역할 중 필수 항목 누락",
+      "message": "조직설계 핵심 정보가 부족하면 필요한 인원과 역할 범위를 현실적으로 나누기 어렵습니다.",
+      "recommended_action": "업종, 창업 단계, 운영 방식, 대표가 직접 맡을 업무를 먼저 확정합니다."
+    },
+    {
+      "id": "founder_role_missing",
+      "level": "medium",
+      "trigger": "founder_role 누락",
+      "message": "대표가 직접 맡을 업무가 불명확하면 첫 채용에서 무엇을 위임할지 결정하기 어렵습니다.",
+      "recommended_action": "대표가 계속 맡을 일, 즉시 위임할 일, 매뉴얼화 후 넘길 일을 나눕니다."
+    },
+    {
+      "id": "budget_or_schedule_missing",
+      "level": "medium",
+      "trigger": "monthly_people_budget 또는 opening_hours 누락",
+      "message": "인건비 예산과 운영 시간이 없으면 최소/권장 인원 구성의 현실성이 떨어질 수 있습니다.",
+      "recommended_action": "월 인건비 상한, 영업일, 피크타임, 휴무 대응 기준을 입력합니다."
+    },
+    {
+      "id": "role_authority_missing",
+      "level": "medium",
+      "trigger": "role_authority 누락",
+      "message": "역할별 권한이 없으면 채용 후 의사결정 충돌과 책임 공백이 생길 수 있습니다.",
+      "recommended_action": "각 역할의 결정 권한, 승인 필요 상황, 대표에게 올릴 기준을 JD에 포함합니다."
+    },
+    {
+      "id": "performance_criteria_missing",
+      "level": "medium",
+      "trigger": "performance_criteria 누락",
+      "message": "성과 기준이 없으면 채용 후 기대치와 평가 기준이 달라질 수 있습니다.",
+      "recommended_action": "역할별로 30일 안에 안정화할 업무, 품질 기준, 책임 지표를 정합니다."
+    }
+  ]
+}

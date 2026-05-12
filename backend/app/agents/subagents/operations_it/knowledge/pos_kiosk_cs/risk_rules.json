@@ -1,0 +1,39 @@
+{
+  "risk_rules": [
+    {
+      "id": "missing_core_tool_flow_fields",
+      "level": "high",
+      "trigger": "도구, 주문 흐름, CS 채널, 환불 기준, 고객 데이터, 접근권한 중 필수 항목 누락",
+      "message": "도구·주문·CS 핵심 흐름이 비어 있으면 주문 누락, 정산 차이, CS 지연, 권한 관리 문제가 생길 수 있습니다.",
+      "recommended_action": "도구 후보, 주문·결제 흐름, CS 채널, 환불 기준, 고객정보 항목, 접근 역할을 먼저 확정합니다."
+    },
+    {
+      "id": "integration_fallback_missing",
+      "level": "high",
+      "trigger": "integration_checks 또는 manual_fallback 누락",
+      "message": "연동 실패 시 수동 처리 기준이 없으면 결제 취소, 재고 차감, 예약 변경, 정산 오류를 현장에서 놓칠 수 있습니다.",
+      "recommended_action": "연동 항목별 담당 도구, 실패 시 수동 처리, 마감 확인 위치를 정합니다."
+    },
+    {
+      "id": "privacy_access_missing",
+      "level": "high",
+      "trigger": "customer_data, access_roles, data_retention 누락",
+      "message": "고객정보와 CS 기록의 접근권한·보관 기준이 없으면 개인정보와 내부 통제 리스크가 커집니다.",
+      "recommended_action": "수집 항목, 접근 역할, 보관 위치, 삭제 기준을 정하고 개인정보 검토로 넘깁니다."
+    },
+    {
+      "id": "refund_escalation_missing",
+      "level": "medium",
+      "trigger": "refund_policy 또는 escalation_owner 누락",
+      "message": "환불·보상 승인 기준이 없으면 담당자별 대응이 달라지고 비용·평판 리스크가 커질 수 있습니다.",
+      "recommended_action": "금액, 반복 여부, 리뷰 공개 여부, 고객 감정 상태별 승인 기준을 정합니다."
+    },
+    {
+      "id": "review_cs_process_missing",
+      "level": "medium",
+      "trigger": "cs_cases 또는 review_process 누락",
+      "message": "CS 케이스와 리뷰 후속 기준이 없으면 불만 리뷰 대응과 재방문 유도가 일회성으로 끝날 수 있습니다.",
+      "recommended_action": "주요 CS 유형, 응대 템플릿, 리뷰 요청 시점, 불만 리뷰 escalation 기준을 정합니다."
+    }
+  ]
+}

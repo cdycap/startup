@@ -1,0 +1,9 @@
+{
+  "rubric": [
+    {"id": "problem_clarity", "title": "문제정의 명확성", "weight": 20, "required_keys": ["problem", "target_customer"], "guide": "누가 어떤 불편을 겪고 왜 지금 해결해야 하는지 구체적이어야 한다."},
+    {"id": "solution_fit", "title": "해결방안 적합성", "weight": 20, "required_keys": ["solution"], "guide": "해결방안이 문제와 직접 연결되고 초기 구현 범위가 설명되어야 한다."},
+    {"id": "market_business", "title": "시장성·수익성", "weight": 20, "required_keys": ["target_customer", "revenue_model"], "guide": "대상 고객, 지불 의사, 가격·과금 방식이 연결되어야 한다."},
+    {"id": "execution_plan", "title": "실행계획", "weight": 20, "required_keys": ["milestones", "budget_plan"], "guide": "추진 일정, 예산 사용, 필요 자원이 현실적으로 제시되어야 한다."},
+    {"id": "evidence_quality", "title": "근거와 검증", "weight": 20, "required_keys": ["market_evidence", "competitor_analysis", "kpi"], "guide": "시장·경쟁·성과지표에 대한 근거와 검증 계획이 있어야 한다."}
+  ]
+}

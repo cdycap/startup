@@ -1,0 +1,36 @@
+{
+  "rubric_id": "scale_crisis_readiness_v1",
+  "version": "2026-05-11",
+  "criteria": [
+    {
+      "key": "objective_scope_readiness",
+      "label": "성장 목표·확장 범위 준비도",
+      "max_score": 20,
+      "required_keys": ["growth_objective", "expansion_target"]
+    },
+    {
+      "key": "financial_readiness",
+      "label": "현금흐름·단위경제성 준비도",
+      "max_score": 25,
+      "required_keys": ["cash_runway_months", "has_unit_economics"]
+    },
+    {
+      "key": "operating_readiness",
+      "label": "운영 담당자·병목 관리 준비도",
+      "max_score": 20,
+      "required_keys": ["has_process_owner", "bottlenecks"]
+    },
+    {
+      "key": "pilot_control_readiness",
+      "label": "파일럿 성공·중단 기준 준비도",
+      "max_score": 25,
+      "required_keys": ["success_criteria", "stop_loss_rule"]
+    },
+    {
+      "key": "crisis_monitoring_readiness",
+      "label": "위기 신호 모니터링 준비도",
+      "max_score": 10,
+      "required_keys": ["review_cadence"]
+    }
+  ]
+}

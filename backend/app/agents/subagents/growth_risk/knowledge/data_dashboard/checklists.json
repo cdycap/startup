@@ -1,0 +1,82 @@
+{
+  "checklists": [
+    {
+      "id": "data_dashboard_core_inputs",
+      "title": "데이터 대시보드 핵심 입력",
+      "items": [
+        {
+          "key": "business_type",
+          "label": "업종/창업아이템",
+          "required": true,
+          "reason": "업종별 핵심 지표와 운영 데이터가 다르다."
+        },
+        {
+          "key": "data_sources",
+          "label": "데이터 소스",
+          "required": true,
+          "reason": "POS, 결제, CRM, 광고, GA4, 제품 이벤트 등 원천 데이터가 있어야 한다."
+        },
+        {
+          "key": "tracking_tool",
+          "label": "추적/분석 도구",
+          "required": true,
+          "reason": "데이터 수집 방식과 대시보드 구현 범위를 정한다."
+        },
+        {
+          "key": "dashboard_owner",
+          "label": "대시보드 담당자",
+          "required": true,
+          "reason": "갱신, 해석, 액션 책임자를 정해야 대시보드가 방치되지 않는다."
+        }
+      ]
+    },
+    {
+      "id": "data_dashboard_operating_inputs",
+      "title": "대시보드 운영 입력",
+      "items": [
+        {
+          "key": "has_customer_events",
+          "label": "고객 행동 이벤트 수집 여부",
+          "required": false,
+          "reason": "유입-전환-반복-이탈 병목을 파악한다."
+        },
+        {
+          "key": "has_revenue_data",
+          "label": "매출 데이터 연결 여부",
+          "required": false,
+          "reason": "성장 지표와 손익 판단을 연결한다."
+        },
+        {
+          "key": "refresh_cadence",
+          "label": "갱신 주기",
+          "required": false,
+          "reason": "일간/주간/월간 지표를 구분한다."
+        },
+        {
+          "key": "dashboard_tool",
+          "label": "대시보드 도구",
+          "required": false,
+          "reason": "스프레드시트, BI, CRM, 제품 분석 도구 중 구현 방식을 정한다."
+        },
+        {
+          "key": "alert_rules",
+          "label": "이상신호 알림 기준",
+          "required": false,
+          "reason": "매출 급락, 전환율 하락, CS 증가 같은 대응 기준을 정한다."
+        },
+        {
+          "key": "review_cadence",
+          "label": "리뷰 주기",
+          "required": false,
+          "reason": "대시보드를 의사결정 회의와 연결한다."
+        },
+        {
+          "key": "metric_definitions",
+          "label": "지표 정의",
+          "required": false,
+          "reason": "팀원이 같은 숫자를 같은 의미로 보게 한다."
+        }
+      ]
+    }
+  ]
+}

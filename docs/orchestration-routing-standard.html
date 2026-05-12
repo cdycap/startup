@@ -1,0 +1,735 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>오케스트레이션 라우팅 표준</title>
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --panel: #ffffff;
+      --ink: #172033;
+      --muted: #667085;
+      --line: #dfe5ef;
+      --soft-blue: #eef4ff;
+      --soft-green: #ecfdf3;
+      --soft-amber: #fff7ed;
+      --blue: #2563eb;
+      --green: #0f9f6e;
+      --amber: #d97706;
+      --red: #dc2626;
+      --shadow: 0 16px 42px rgba(23, 32, 51, 0.10);
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", Arial, sans-serif;
+      line-height: 1.68;
+    }
+
+    header {
+      padding: 48px 24px 34px;
+      border-bottom: 1px solid #20324f;
+      background: #172033;
+      color: #ffffff;
+    }
+
+    .wrap {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 10px;
+      border: 1px solid rgba(255,255,255,0.28);
+      border-radius: 999px;
+      color: #dbeafe;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    h1 {
+      margin: 16px 0 0;
+      font-size: clamp(30px, 5vw, 48px);
+      line-height: 1.16;
+      letter-spacing: 0;
+    }
+
+    .subtitle {
+      max-width: 900px;
+      margin: 16px 0 0;
+      color: #d7e1ef;
+      font-size: 18px;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(10px);
+    }
+
+    nav .wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 10px 0;
+    }
+
+    nav a {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+      color: #334155;
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      background: var(--soft-blue);
+      color: var(--blue);
+    }
+
+    main { padding: 34px 0 70px; }
+
+    section {
+      margin-bottom: 28px;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--panel);
+      box-shadow: var(--shadow);
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 25px;
+      line-height: 1.32;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 26px 0 10px;
+      font-size: 19px;
+      line-height: 1.36;
+      letter-spacing: 0;
+    }
+
+    p { margin: 0 0 12px; color: #344054; }
+
+    .lead { font-size: 17px; color: #344054; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfcff;
+    }
+
+    .card b {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--blue);
+      font-size: 17px;
+    }
+
+    .card span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .note {
+      margin: 14px 0;
+      padding: 14px 16px;
+      border-left: 4px solid var(--blue);
+      border-radius: 12px;
+      background: #f5f8ff;
+      color: #344054;
+    }
+
+    .warning {
+      border-left-color: var(--amber);
+      background: var(--soft-amber);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 11px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: #f1f5fb;
+      color: #26334d;
+      font-weight: 900;
+    }
+
+    td {
+      background: #ffffff;
+      color: #35445e;
+    }
+
+    code {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #eef2f7;
+      color: #1e293b;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 0.94em;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 14px 0 0;
+      padding: 16px;
+      border-radius: 12px;
+      background: #101828;
+      color: #dbeafe;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    ol,
+    ul {
+      margin: 8px 0 0;
+      padding-left: 22px;
+      color: #35445e;
+    }
+
+    li { margin: 5px 0; }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .tag.auto { background: #dcfce7; color: #047857; }
+    .tag.candidate { background: #fef3c7; color: #92400e; }
+    .tag.exclude { background: #fee2e2; color: #b91c1c; }
+    .tag.base { background: #dbeafe; color: #1d4ed8; }
+
+    .formula {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .formula div {
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: #fbfcff;
+    }
+
+    .formula strong {
+      display: block;
+      color: var(--green);
+      font-size: 18px;
+    }
+
+    @media (max-width: 900px) {
+      section { padding: 20px; }
+      .grid,
+      .formula { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <span class="eyebrow">Orchestration Routing Standard</span>
+      <h1>오케스트레이터와 도메인 매니저의 라우팅 표준</h1>
+      <p class="subtitle">12개 도메인 매니저와 58개 서브에이전트를 여러 명이 나누어 개발해도 선택 기준이 흔들리지 않도록, 프로파일·점수·threshold·로그·UI 정책을 표준화합니다.</p>
+    </div>
+  </header>
+
+  <nav>
+    <div class="wrap">
+      <a href="#overview">개요</a>
+      <a href="#manager-profile">매니저 프로파일</a>
+      <a href="#subagent-profile">서브에이전트 프로파일</a>
+      <a href="#scoring">점수 산식</a>
+      <a href="#threshold">Threshold</a>
+      <a href="#log-format">로그 형식</a>
+      <a href="#ui-policy">UI 정책</a>
+      <a href="#workflow">개발 흐름</a>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <section id="overview">
+      <h2>0. 전체 원칙</h2>
+      <p class="lead">오케스트레이터와 도메인 매니저는 모두 같은 패턴으로 선택한다. LLM 단독 판단도, 완전 수동 선택도 기준이 불안정하므로 <strong>프로파일 + 룰베이스 + LLM 점수 + 위험 보정</strong>을 합산한다.</p>
+
+      <div class="grid">
+        <div class="card">
+          <b>오케스트레이터</b>
+          <span>12개 도메인 매니저 중 필요한 매니저를 선택한다.</span>
+        </div>
+        <div class="card">
+          <b>도메인 매니저</b>
+          <span>자기 도메인에 속한 서브에이전트만 선택한다.</span>
+        </div>
+        <div class="card">
+          <b>공통 selector</b>
+          <span>점수, threshold, 로그 형식을 표준화한다.</span>
+        </div>
+      </div>
+
+      <h3>0.1 권장 파일 구조</h3>
+      <pre>backend/app/agents/
+├─ registry.py
+│  └─ 12개 도메인 매니저와 58개 서브에이전트 공식 ID
+├─ manager_routing_profiles.py
+│  └─ 12개 도메인 매니저 선택 기준
+├─ subagent_routing_profiles/
+│  ├─ __init__.py
+│  │  └─ 도메인별 프로파일 조립과 검증
+│  ├─ types.py
+│  │  └─ 서브에이전트 routing_profile 타입
+│  ├─ market_validation.py
+│  ├─ legal_compliance.py
+│  ├─ finance_tax.py
+│  └─ ... 12개 도메인별 서브에이전트 선택 기준
+├─ manager_selector.py
+│  └─ 매니저 점수 계산 및 자동 선택/후보/제외 결정
+├─ subagent_selector.py
+│  └─ 서브에이전트 점수 계산 공통 유틸
+├─ orchestrator.py
+│  └─ 선택된 매니저로 실행 계획 생성
+├─ domain_managers/
+│  ├─ market_validation.py
+│  ├─ legal_compliance.py
+│  ├─ finance_tax.py
+│  └─ ... 12개 도메인 매니저 구현
+└─ subagents/
+   ├─ market_validation_problem_discovery.py
+   ├─ legal_compliance_permit_check.py
+   ├─ finance_tax_bep_analysis.py
+   └─ ... 58개 서브에이전트 구현</pre>
+
+      <div class="note">
+        <strong>핵심 분리:</strong> <code>domain_managers/</code>와 <code>subagents/</code>는 실행 코드 위치다. <code>manager_routing_profiles.py</code>와 <code>subagent_routing_profiles/{manager_id}.py</code>는 선택 기준 데이터만 담고, selector는 그 기준으로 점수를 계산한다. 같은 이름의 구현 파일과 프로파일 파일을 여러 위치에 만들지 않는다.
+      </div>
+
+      <h3>0.2 기본 흐름</h3>
+      <pre>창업자 대화
+→ input_analyzer가 구조화 context 생성
+→ manager_selector가 manager_routing_profiles.py 기반으로 매니저 점수 계산
+→ 자동 선택 / 후보 / 제외 분리
+→ 사용자가 후보를 확인하거나 기본 선택으로 실행
+→ 각 도메인 매니저가 subagent_routing_profiles/{manager_id}.py 기반으로 자기 서브에이전트 점수 계산
+→ 구현된 서브에이전트 실행, 미구현은 skipped 또는 후보 표시</pre>
+    </section>
+
+    <section id="manager-profile">
+      <h2>1. 매니저 routing_profile 표준</h2>
+      <p class="lead">매니저 routing_profile은 “이 도메인 매니저가 어떤 상황에서 필요해지는지”를 설명하는 공통 데이터다. 12개 매니저 전체에 대해 총괄자가 <code>manager_routing_profiles.py</code>에서 관리한다.</p>
+
+      <h3>1.1 필드 정의</h3>
+      <table>
+        <thead>
+          <tr><th>필드</th><th>타입</th><th>설명</th><th>예시</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>manager_id</code></td><td>string</td><td>공식 매니저 ID. <code>registry.py</code>와 일치해야 한다.</td><td><code>legal_compliance</code></td></tr>
+          <tr><td><code>display_name</code></td><td>string</td><td>사용자와 로그에 보여줄 한글명</td><td>법무·인허가·컴플라이언스 매니저</td></tr>
+          <tr><td><code>keywords</code></td><td>list[string]</td><td>직접 언급되면 점수를 올리는 키워드</td><td>인허가, 영업신고, 계약, 약관</td></tr>
+          <tr><td><code>business_types</code></td><td>list[string]</td><td>관련 업종 코드</td><td><code>cafe</code>, <code>restaurant</code>, <code>ecommerce</code></td></tr>
+          <tr><td><code>stages</code></td><td>list[string]</td><td>관련 창업 단계</td><td><code>idea</code>, <code>pre_open</code>, <code>operation</code></td></tr>
+          <tr><td><code>goals</code></td><td>list[string]</td><td>관련 사용자 목표</td><td><code>validation</code>, <code>risk_check</code></td></tr>
+          <tr><td><code>constraints</code></td><td>list[string]</td><td>관련 제약 조건</td><td><code>funding_needed</code>, <code>hiring</code></td></tr>
+          <tr><td><code>risk_level</code></td><td>low | medium | high</td><td>누락되면 위험한 도메인인지</td><td><code>high</code></td></tr>
+          <tr><td><code>base_required</code></td><td>boolean</td><td>항상 자동 선택해야 하는 시작 매니저인지</td><td><code>true</code></td></tr>
+          <tr><td><code>final_required</code></td><td>boolean</td><td>항상 마지막에 포함해야 하는 품질 점검 매니저인지</td><td><code>true</code></td></tr>
+          <tr><td><code>candidate_when_risk_matched</code></td><td>boolean</td><td>위험 신호가 있으면 후보 이상으로 올릴지</td><td><code>true</code></td></tr>
+          <tr><td><code>default_priority</code></td><td>P0 | P1 | P2</td><td>선택 시 기본 우선순위</td><td><code>P1</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>1.2 예시: 법무·인허가·컴플라이언스 매니저</h3>
+      <pre>MANAGER_ROUTING_PROFILES = {
+    "legal_compliance": {
+        "manager_id": "legal_compliance",
+        "display_name": "법무·인허가·컴플라이언스 매니저",
+        "keywords": ["인허가", "영업신고", "계약", "약관", "개인정보", "법무", "상표"],
+        "business_types": ["cafe", "restaurant", "ecommerce", "saas", "beauty", "academy"],
+        "stages": ["idea", "pre_open", "operation"],
+        "goals": ["validation", "risk_check", "launch_readiness"],
+        "constraints": ["legal_review", "permit_required", "expert_review"],
+        "risk_level": "high",
+        "candidate_when_risk_matched": true,
+        "default_priority": "P0",
+    }
+}</pre>
+
+      <h3>1.3 예시: 카페 창업 질문에서 점수 근거</h3>
+      <table>
+        <thead>
+          <tr><th>입력 요소</th><th>프로파일 매칭</th><th>점수 영향</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>“카페”</td><td><code>business_types</code>에 <code>cafe</code> 포함</td><td>profile 점수 상승</td></tr>
+          <tr><td>“인허가”</td><td><code>keywords</code>에 직접 매칭</td><td>rule 점수 크게 상승</td></tr>
+          <tr><td>초기 창업</td><td><code>stages</code>에 <code>idea</code>, <code>pre_open</code> 포함</td><td>profile 점수 상승</td></tr>
+          <tr><td>법무/인허가 도메인</td><td><code>risk_level=high</code></td><td>risk boost 적용</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="subagent-profile">
+      <h2>2. 서브에이전트 routing_profile 표준</h2>
+      <p class="lead">서브에이전트 routing_profile은 선택된 도메인 매니저가 자기 도메인 안에서 어떤 서브에이전트를 실행할지 결정하는 기준이다. 각 도메인 개발자가 <code>subagent_routing_profiles/{manager_id}.py</code>를 작성하되 형식은 공통 표준을 따른다.</p>
+
+      <h3>2.1 필드 정의</h3>
+      <table>
+        <thead>
+          <tr><th>필드</th><th>타입</th><th>설명</th><th>예시</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><code>manager_id</code></td><td>string</td><td>소속 도메인 매니저 ID</td><td><code>market_validation</code></td></tr>
+          <tr><td><code>agent_id</code></td><td>string</td><td>공식 서브에이전트 ID</td><td><code>market_validation_problem_discovery</code></td></tr>
+          <tr><td><code>display_name</code></td><td>string</td><td>한글 표시명</td><td>문제 발굴 에이전트</td></tr>
+          <tr><td><code>keywords</code></td><td>list[string]</td><td>서브에이전트 실행을 유도하는 키워드</td><td>문제, 고객, 가설, 검증</td></tr>
+          <tr><td><code>stages</code></td><td>list[string]</td><td>관련 창업 단계</td><td><code>idea</code>, <code>pre_open</code></td></tr>
+          <tr><td><code>goals</code></td><td>list[string]</td><td>관련 목표</td><td><code>validation</code></td></tr>
+          <tr><td><code>requires</code></td><td>list[string]</td><td>실행 전 필요한 입력 필드</td><td><code>target_customer</code>, <code>problem</code></td></tr>
+          <tr><td><code>outputs</code></td><td>list[string]</td><td>생성하는 결과 유형</td><td>problem_hypothesis, interview_questions</td></tr>
+          <tr><td><code>risk_level</code></td><td>low | medium | high</td><td>전문가 검토나 근거가 필요한 정도</td><td><code>medium</code></td></tr>
+          <tr><td><code>default_priority</code></td><td>P0 | P1 | P2</td><td>선택 시 기본 우선순위</td><td><code>P1</code></td></tr>
+        </tbody>
+      </table>
+
+      <h3>2.2 예시: 시장검증 서브에이전트 프로파일</h3>
+      <pre>SUBAGENT_ROUTING_PROFILES = {
+    "market_validation_problem_discovery": {
+        "manager_id": "market_validation",
+        "agent_id": "market_validation_problem_discovery",
+        "display_name": "문제 발굴 에이전트",
+        "objective": "고객 문제와 창업 아이템의 검증 가설을 먼저 구조화",
+        "reason": "검증 질문에서는 해결책보다 고객 문제, 빈도, 현재 대안 확인이 선행되어야 합니다.",
+        "keywords": ["문제", "고객", "불편", "가설", "검증", "먼저"],
+        "business_types": ["cafe", "restaurant", "ecommerce", "saas", "academy", "beauty"],
+        "stages": ["idea", "pre_open"],
+        "goals": ["validation"],
+        "risk_level": "medium",
+        "default_priority": "P1",
+        "base_required": true,
+        "routing_order": 10,
+    }
+}</pre>
+
+      <h3>2.3 예시: 법무 도메인 서브에이전트 선택</h3>
+      <pre>{
+  "agent_id": "legal_compliance_permit_check",
+  "objective": "카페 영업신고와 인허가 필요 여부 확인",
+  "reason": "식음료 매장 창업이며 인허가 리스크가 있습니다.",
+  "routing_score": 0.86,
+  "default_priority": "P0",
+  "selection_status": "auto_selected",
+  "needs_expert_review": true
+}</pre>
+
+      <div class="warning note">
+        <strong>도메인 경계:</strong> 도메인 매니저는 자기 도메인 서브에이전트만 선택한다. 예를 들어 <code>legal_compliance</code> 매니저는 <code>finance_tax_bep_analysis</code>를 직접 선택하지 않고, 필요하면 다음 매니저 후보로 <code>finance_tax</code>를 handoff한다.
+      </div>
+    </section>
+
+    <section id="scoring">
+      <h2>3. 점수 산식 표준</h2>
+      <p class="lead">점수는 하나의 판단 근거에 의존하지 않는다. 룰베이스는 안정성을 주고, routing profile은 표준 지식을 제공하며, LLM은 문맥 이해를 보완한다. 위험 보정은 누락되면 안 되는 도메인을 후보 이상으로 올린다.</p>
+
+      <h3>3.1 기본 산식</h3>
+      <pre>final_score =
+  rule_score    * 0.35
++ profile_score * 0.30
++ llm_score     * 0.25
++ risk_boost    * 0.10</pre>
+
+      <div class="formula">
+        <div><strong>0.35</strong>rule_score<br />명확한 키워드와 조건 매칭</div>
+        <div><strong>0.30</strong>profile_score<br />업종, 단계, 목표, 제약 매칭</div>
+        <div><strong>0.25</strong>llm_score<br />대화 문맥상 필요도 판단</div>
+        <div><strong>0.10</strong>risk_boost<br />고위험 도메인 누락 방지</div>
+      </div>
+
+      <h3>3.2 rule_score</h3>
+      <p>명확한 키워드나 구조화된 조건이 맞으면 점수를 준다. 룰은 설명 가능하고 재현 가능해야 한다.</p>
+      <pre>예시:
+- 기존 규칙이 선택한 매니저 → rule_score 1.0
+- "인허가", "영업신고" 직접 언급 → legal_compliance rule_score 0.8
+- "대출", "정책자금", "지원금" 직접 언급 → funding_investment rule_score 0.8
+- "직원", "채용", "알바", "노무" 직접 언급 → people_labor rule_score 0.8
+- goal 또는 constraint가 매칭되면 보조 rule_score 0.5</pre>
+
+      <h3>3.3 profile_score</h3>
+      <p>routing_profile의 업종, 단계, 목표, 제약과 입력 분석 결과가 맞을수록 점수를 준다.</p>
+      <pre>profile_score 예시:
+keyword 일치: 최대 +0.35
+business_type 일치: +0.20
+operation_type 일치: +0.15
+stage 일치: +0.15
+goal 일치: +0.10
+constraint 일치: +0.05</pre>
+
+      <h3>3.4 llm_score</h3>
+      <p>LLM은 12개 매니저 또는 해당 도메인의 서브에이전트별 필요도를 0~1 사이 점수로 반환한다. LLM 점수는 최종 선택을 단독 결정하지 않는다.</p>
+      <pre>{
+  "manager_scores": [
+    {
+      "manager_id": "legal_compliance",
+      "score": 0.82,
+      "reason": "카페 창업은 인허가와 영업신고 확인이 필요합니다."
+    },
+    {
+      "manager_id": "growth_risk",
+      "score": 0.15,
+      "reason": "현재 질문은 초기 창업 검증이며 확장 이슈가 아닙니다."
+    }
+  ]
+}</pre>
+
+      <h3>3.5 risk_boost</h3>
+      <p>법무, 세무, 금융, 인허가, 정책자금, 노무처럼 누락 시 위험한 도메인은 직접 키워드가 있으면 최소 후보 이상으로 올린다.</p>
+      <table>
+        <thead>
+          <tr><th>도메인</th><th>직접 키워드</th><th>정책</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>법무·인허가</td><td>인허가, 영업신고, 계약, 약관</td><td>최소 후보</td></tr>
+          <tr><td>재무·세무</td><td>세금, 부가세, 손익, 비용</td><td>최소 후보</td></tr>
+          <tr><td>금융·정책자금</td><td>대출, 지원금, 정책자금, 투자</td><td>최소 후보</td></tr>
+          <tr><td>인력·노무</td><td>직원, 알바, 채용, 근로계약</td><td>최소 후보</td></tr>
+        </tbody>
+      </table>
+
+      <h3>3.6 계산 예시</h3>
+      <pre>입력:
+"서울 마포구에서 테이크아웃 카페를 하려는데 인허가와 손익이 걱정돼요."
+
+legal_compliance:
+rule_score    = 0.80  # 인허가 직접 언급
+profile_score = 0.75  # cafe + pre_open/idea + validation 매칭
+llm_score     = 0.82
+risk_boost    = 1.00  # 고위험 도메인 직접 언급
+
+final_score =
+  0.80 * 0.35
++ 0.75 * 0.30
++ 0.82 * 0.25
++ 1.00 * 0.10
+= 0.81
+
+결과:
+0.81은 자동 선택 구간이므로 기본 실행 흐름에 포함한다.</pre>
+    </section>
+
+    <section id="threshold">
+      <h2>4. 자동 선택 / 후보 / 제외 threshold</h2>
+      <p class="lead">threshold는 오케스트레이터와 도메인 매니저가 같은 기준으로 “실행할 것, 사용자에게 물어볼 것, 제외할 것”을 나누기 위한 표준이다.</p>
+
+      <table>
+        <thead>
+          <tr><th>상태</th><th>점수 기준</th><th>의미</th><th>UI 표시</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="tag auto">자동 선택</span></td><td><code>0.75 이상</code></td><td>실행 흐름에 기본 포함</td><td>체크된 상태로 표시</td></tr>
+          <tr><td><span class="tag candidate">후보</span></td><td><code>0.45 이상 0.75 미만</code></td><td>필요할 수 있으나 사용자 확인 필요</td><td>추천 후보로 표시, 사용자가 켤 수 있음</td></tr>
+          <tr><td><span class="tag exclude">제외</span></td><td><code>0.45 미만</code></td><td>현재 질문과 관련성이 낮음</td><td>접힌 목록 또는 숨김</td></tr>
+        </tbody>
+      </table>
+
+      <h3>4.1 고위험 도메인 예외</h3>
+      <p>고위험 도메인은 단순 점수만으로 제외하지 않는다. 직접 키워드가 있으면 최소 후보 이상으로 올린다.</p>
+      <pre>if profile.risk_level == "high" and direct_keyword_match:
+    selection_status = max(selection_status, "candidate")
+
+if direct_keyword_match in ["인허가", "영업신고", "세금", "대출", "근로계약"]:
+    needs_expert_review = true</pre>
+
+      <h3>4.2 과선택 방지</h3>
+      <p>자동 선택 매니저는 점수와 필수성에 따라 모두 포함한다. 단순 개수 제한으로 필수 매니저를 제외하지 않는다.</p>
+      <pre>권장 정책:
+- 자동 선택은 threshold와 필수성 기준을 따른다.
+- 개수 제한만으로 자동 선택 매니저를 제외하지 않는다.
+- quality_evidence는 결과 검증 단계에서 기본 포함 가능
+- common_ops는 온보딩 또는 프로젝트 정보가 부족할 때 우선 포함</pre>
+    </section>
+
+    <section id="log-format">
+      <h2>5. 선택 이유 로그 형식</h2>
+      <p class="lead">선택 이유 로그는 총괄자와 도메인 개발자가 “왜 이 매니저/서브에이전트가 선택됐는지” 추적하기 위한 표준이다. 로그에는 공식 ID와 한글명을 함께 남기되, 사용자 화면에는 한글명을 우선 표시한다.</p>
+
+      <h3>5.1 매니저 선택 로그</h3>
+      <pre>{
+  "source": "manager_selector",
+  "level": "info",
+  "event": "manager_selected",
+  "manager_id": "legal_compliance",
+  "manager_name": "법무·인허가·컴플라이언스 매니저",
+  "selection_status": "candidate",
+  "final_score": 0.69,
+  "score_parts": {
+    "rule": 0.45,
+    "profile": 0.75,
+    "llm": 0.82,
+    "risk_boost": 1.0
+  },
+  "reason": "카페 창업에 필요한 인허가 및 법적 규제 확인이 필요합니다.",
+  "matched_signals": ["business_type:cafe", "keyword:인허가", "risk:high"],
+  "needs_user_confirmation": true,
+  "needs_expert_review": true
+}</pre>
+
+      <h3>5.2 서브에이전트 선택 로그</h3>
+      <pre>{
+  "source": "legal_compliance",
+  "level": "info",
+  "event": "subagent_selected",
+  "manager_id": "legal_compliance",
+  "agent_id": "legal_compliance_permit_check",
+  "agent_name": "영업신고·인허가 체크 에이전트",
+  "selection_status": "auto_selected",
+  "final_score": 0.86,
+  "reason": "식음료 매장 창업이며 인허가 키워드가 직접 언급되었습니다.",
+  "objective": "카페 영업신고와 인허가 필요 여부 확인",
+  "priority": "P1",
+  "needs_expert_review": true
+}</pre>
+
+      <h3>5.3 화면 표시 문장 규칙</h3>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>규칙</th><th>좋은 예</th><th>피할 예</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>매니저명</td><td>한글명 우선</td><td>법무·인허가·컴플라이언스 매니저</td><td><code>legal_compliance</code> 매니저</td></tr>
+          <tr><td>선택 이유</td><td>사용자 입력과 연결</td><td>인허가가 언급되어 영업신고 확인이 필요합니다.</td><td>프로파일 점수가 높습니다.</td></tr>
+          <tr><td>점수</td><td>디버그/상세 로그에 표시</td><td>상세 보기에서 0.69 표시</td><td>채팅 본문에 점수만 표시</td></tr>
+          <tr><td>위험 도메인</td><td>전문가 검토 필요 표시</td><td>전문가 검토 필요</td><td>확정 답변처럼 표현</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="ui-policy">
+      <h2>6. 사용자가 후보 매니저를 켜고 끄는 UI 정책</h2>
+      <p class="lead">UI는 사용자가 12개 매니저를 처음부터 직접 고르게 하지 않는다. 시스템이 추천하고, 사용자는 후보를 확인하거나 조정한다.</p>
+
+      <h3>6.1 화면 구성</h3>
+      <table>
+        <thead>
+          <tr><th>영역</th><th>표시 내용</th><th>사용자 행동</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>자동 선택 매니저</td><td>실행에 포함될 매니저, 선택 이유, 위험 표시</td><td>필요하면 끌 수 있으나 경고 표시</td></tr>
+          <tr><td>후보 매니저</td><td>추가하면 좋은 매니저, 후보 이유</td><td>토글로 추가/제외</td></tr>
+          <tr><td>제외된 매니저</td><td>기본은 접힘, 상세 보기에서 확인</td><td>필요 시 강제 추가</td></tr>
+          <tr><td>실행 로그</td><td>선택 점수, 매칭 신호, LLM/룰 근거</td><td>총괄자와 개발자 확인용</td></tr>
+        </tbody>
+      </table>
+
+      <h3>6.2 토글 정책</h3>
+      <pre>자동 선택 매니저:
+- 기본 체크 ON
+- 사용자가 OFF 가능
+- high risk 도메인을 끄면 "전문가 검토 또는 확인이 누락될 수 있음" 경고
+
+후보 매니저:
+- 기본 체크 OFF 또는 "추천 후보" 상태
+- 사용자가 ON 하면 실행 계획에 포함
+- ON/OFF 변경은 로그에 user_override로 기록
+
+제외 매니저:
+- 기본 숨김 또는 접힘
+- 사용자가 강제 추가하면 reason_required 입력 권장</pre>
+
+      <h3>6.3 사용자 override 로그</h3>
+      <pre>{
+  "source": "routing_ui",
+  "level": "info",
+  "event": "manager_user_override",
+  "manager_id": "finance_tax",
+  "manager_name": "재무·세무·손익 매니저",
+  "previous_status": "candidate",
+  "next_status": "auto_selected",
+  "reason": "사용자가 손익 검토를 함께 보고 싶어 직접 추가했습니다."
+}</pre>
+
+      <h3>6.4 UX 원칙</h3>
+      <ul>
+        <li>사용자에게 모든 매니저를 한꺼번에 설명하지 않는다.</li>
+        <li>자동 선택과 후보만 먼저 보여준다.</li>
+        <li>매니저 ID 대신 한글명과 선택 이유를 보여준다.</li>
+        <li>고위험 도메인 제외 시 경고를 보여준다.</li>
+        <li>선택 변경은 모두 로그에 남긴다.</li>
+      </ul>
+    </section>
+
+    <section id="workflow">
+      <h2>7. 도메인 개발자 작업 흐름</h2>
+      <p class="lead">각 도메인 개발자는 로직 구현 전에 <code>subagent_routing_profiles/{manager_id}.py</code>에 자기 도메인의 서브에이전트 routing_profile을 먼저 작성한다. 총괄자는 <code>manager_routing_profiles.py</code>와 공통 점수 산식을 관리한다.</p>
+
+      <h3>7.1 총괄 담당</h3>
+      <ul>
+        <li><code>manager_routing_profiles.py</code>의 12개 매니저 routing_profile 작성 및 관리</li>
+        <li>공통 점수 산식과 threshold 관리</li>
+        <li>매니저 선택 로그 형식 유지</li>
+        <li>후보 매니저 UI 정책 관리</li>
+      </ul>
+
+      <h3>7.2 도메인 개발자 담당</h3>
+      <ul>
+        <li><code>subagent_routing_profiles/{manager_id}.py</code>의 자기 도메인 서브에이전트 routing_profile 작성</li>
+        <li><code>plan_subagents()</code>에서 공통 selector 결과를 사용</li>
+        <li>선택 이유, objective, priority, expert review 여부 반환</li>
+        <li>자기 도메인 밖 서브에이전트를 직접 선택하지 않음</li>
+      </ul>
+
+      <h3>7.3 완료 기준</h3>
+      <table>
+        <thead>
+          <tr><th>항목</th><th>완료 기준</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>프로파일</td><td>공식 ID, 키워드, 단계, 목표, 위험 수준이 정의됨</td></tr>
+          <tr><td>점수</td><td>rule/profile/LLM/risk 점수가 분리되어 기록됨</td></tr>
+          <tr><td>선택 결과</td><td>자동 선택/후보/제외 상태가 명확함</td></tr>
+          <tr><td>로그</td><td>한글명, ID, 선택 이유, 점수, 매칭 신호 포함</td></tr>
+          <tr><td>UI</td><td>후보 매니저를 사용자가 켜고 끌 수 있음</td></tr>
+          <tr><td>테스트</td><td>LLM 호출 성공, fallback, user override 케이스가 검증됨</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

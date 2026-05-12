@@ -1,0 +1,24 @@
+{
+  "checklists": [
+    {
+      "id": "inventory_supplier_core_inputs",
+      "title": "발주·재고·공급처 핵심 입력",
+      "items": [
+        {"key": "business_type", "label": "업종/창업아이템", "required": true},
+        {"key": "inventory_items", "label": "관리 품목", "required": true},
+        {"key": "order_cycle", "label": "발주 주기", "required": true},
+        {"key": "suppliers", "label": "공급처 후보", "required": true},
+        {"key": "lead_time", "label": "리드타임", "required": true},
+        {"key": "minimum_stock", "label": "최소재고", "required": false},
+        {"key": "reorder_point", "label": "재주문점", "required": false},
+        {"key": "safety_stock", "label": "안전재고", "required": false},
+        {"key": "waste_risk", "label": "폐기/손실 기준", "required": false},
+        {"key": "waste_controls", "label": "폐기·손실 관리 항목", "required": false},
+        {"key": "recording_tools", "label": "재고 기록 도구", "required": false},
+        {"key": "unit_cost", "label": "단가/원가 기준", "required": false},
+        {"key": "moq", "label": "최소주문수량", "required": false},
+        {"key": "backup_supplier", "label": "대체 공급처", "required": false}
+      ]
+    }
+  ]
+}

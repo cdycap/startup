@@ -1,0 +1,48 @@
+{
+  "pack_id": "growth_risk_kpi_performance_mvp",
+  "version": "2026-05-11",
+  "sources": [
+    {
+      "doc_id": "kpi_tree_design_framework",
+      "title": "KPI 트리 설계 기준",
+      "domain": "growth_risk",
+      "subagent": "growth_risk_kpi_performance",
+      "source_type": "internal_framework",
+      "authority_level": "internal",
+      "tags": ["KPI", "north_star_metric", "growth", "metric_tree"],
+      "summary": "KPI는 북극성 지표를 중심으로 획득, 활성, 수익, 유지, 운영 지표가 연결되어야 하며 월간 의사결정에 쓰일 수 있어야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "kpi_review_operating_standard",
+      "title": "KPI 리뷰 운영 기준",
+      "domain": "growth_risk",
+      "subagent": "growth_risk_kpi_performance",
+      "source_type": "internal_checklist",
+      "authority_level": "internal",
+      "tags": ["baseline", "target", "owner", "review_cycle", "experiment"],
+      "summary": "지표별 현재 기준값, 목표값, 담당자, 점검 주기, 다음 실험이 없으면 KPI 회의가 실행으로 이어지기 어렵다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "high",
+      "citation_required": false,
+      "expert_review_required": false
+    },
+    {
+      "doc_id": "kpi_metric_quality_guardrail",
+      "title": "지표 품질 위험 기준",
+      "domain": "growth_risk",
+      "subagent": "growth_risk_kpi_performance",
+      "source_type": "internal_guardrail",
+      "authority_level": "internal",
+      "tags": ["vanity_metric", "data_source", "metric_owner", "decision"],
+      "summary": "조회수, 팔로워, 방문자 수처럼 의사결정과 연결되지 않는 허영 지표만 추적하면 성장 병목을 찾기 어렵다. 지표는 데이터 출처와 의사결정 기준을 가져야 한다.",
+      "last_verified_at": "2026-05-11",
+      "risk_level": "medium",
+      "citation_required": false,
+      "expert_review_required": false
+    }
+  ]
+}

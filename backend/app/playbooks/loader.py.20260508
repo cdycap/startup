@@ -1,0 +1,19 @@
+from pathlib import Path
+
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+PLAYBOOK_DIR = REPO_ROOT / "playbooks"
+
+
+def list_playbooks() -> list[dict[str, str]]:
+    return [
+        {"id": path.stem, "name": path.stem}
+        for path in sorted(PLAYBOOK_DIR.glob("*.md"))
+    ]
+
+
+def load_playbook(business_type: str) -> str | None:
+    path = PLAYBOOK_DIR / f"{business_type}.md"
+    if not path.exists():
+        return None
+    return path.read_text(encoding="utf-8")

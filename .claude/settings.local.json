@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Edit(/.claude/skills/orchestrator/**)",
+      "Edit(/.claude/skills/development/**)",
+      "Edit(/.claude/skills/planning/**)",
+      "Edit(/.claude/skills/doc-sync/**)"
+    ]
+  }
+}
